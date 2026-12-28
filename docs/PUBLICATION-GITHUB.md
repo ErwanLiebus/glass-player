@@ -304,6 +304,39 @@ Pour chaque nouvelle version :
 
 Ne jamais réutiliser le même `versionCode` pour un APK différent publié publiquement.
 
+## 10bis. Version Windows (Tauri) dans la même Release
+
+La version PC se publie dans la **même Release** que l'APK de la même version (même tag, fichiers joints supplémentaires), pas dans une Release séparée : un seul numéro de version, une seule page à partager.
+
+Prérequis sur le PC de build : Node.js 22 ou plus, Rust avec la cible `x86_64-pc-windows-msvc`, outils de génération Visual Studio C++.
+
+```powershell
+winget install --id Rustlang.Rustup -e
+rustup target add x86_64-pc-windows-msvc
+```
+
+Placer dans le même dossier `glass-player.zip` et `build-windows.bat`, puis lancer :
+
+```powershell
+.\build-windows.bat
+```
+
+Le script reconstruit le projet dans `C:\Projets\glass-player`, lance `npm run check`, compile Tauri en release et produit dans `release-output\vX.Y.Z\` :
+
+- `Glass-Player-vX.Y.Z-windows-x64-setup.exe` : installateur NSIS (utilisateur courant, sans administrateur) ;
+- `Glass-Player-vX.Y.Z-windows-x64-portable.exe` : exe portable sans installation ;
+- `checksums-windows.txt` : SHA-256 des deux exe (fichier séparé, pour ne pas toucher au `checksums.txt` Android déjà publié) ;
+- `metadata-windows.json` ;
+- `release-notes-windows.md` : paragraphe « Installation Windows » à ajouter dans la description de la Release existante.
+
+Journal complet dans `Documents\glass-player-windows-build.log`.
+
+Ensuite, sur GitHub : ouvrir la Release de la version, cliquer sur le crayon d'édition, joindre les deux exe et `checksums-windows.txt`, ajouter le paragraphe de `release-notes-windows.md` dans la description, puis **Update release**.
+
+L'installateur Windows n'est pas signé : SmartScreen affichera un avertissement chez les utilisateurs (« Informations complémentaires » → « Exécuter quand même »). C'est expliqué dans la description. WebView2 est requis : présent sur Windows 11 et la plupart des Windows 10, sinon l'installateur le télécharge.
+
+Tester avant publication : installation propre, premier choix des dossiers musique/photos, lecture, paroles synchronisées, écran de veille, désinstallation.
+
 ## 11. Mises à jour automatiques sans Google Play
 
 Les utilisateurs peuvent installer chaque nouvel APK manuellement par-dessus l'ancien.

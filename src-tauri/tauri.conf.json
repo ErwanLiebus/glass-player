@@ -24,7 +24,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' glass: blob: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' glass: blob: data:; media-src 'self' glass: blob: data:; connect-src 'self' glass: blob: data: ipc: http://ipc.localhost; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+      "csp": "default-src 'self' glass: http://glass.localhost https://glass.localhost blob: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' glass: http://glass.localhost https://glass.localhost blob: data:; media-src 'self' glass: http://glass.localhost https://glass.localhost blob: data:; connect-src 'self' glass: http://glass.localhost https://glass.localhost blob: data: ipc: http://ipc.localhost; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
     },
     "withGlobalTauri": true
   },
@@ -42,6 +42,19 @@
     "publisher": "Glass Player",
     "category": "Music",
     "shortDescription": "Lecteur multimédia local hors ligne",
-    "longDescription": "Glass Player lit vos fichiers audio, vidéo et photos localement, sans compte, publicité ni suivi."
+    "longDescription": "Glass Player lit vos fichiers audio, vidéo et photos localement, sans compte, publicité ni suivi.",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "French",
+          "English"
+        ],
+        "displayLanguageSelector": false
+      }
+    }
   }
 }

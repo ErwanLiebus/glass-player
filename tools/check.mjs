@@ -26,7 +26,7 @@ json('src-tauri/capabilities/default.json');
 for (const path of [
   'www/index.html', 'www/sw.js', 'www/manifest.json', 'native/android/MainActivity.java',
   'native/android/NativeBridge.java', 'native/android/ScreenControl.java',
-  'src-tauri/src/main.rs', 'build-apk.bat', 'README.md', 'PRIVACY.md', 'CHANGELOG.md'
+  'src-tauri/src/main.rs', 'build-apk.bat', 'build-windows.bat', 'README.md', 'PRIVACY.md', 'CHANGELOG.md'
 ]) {
   if (!existsSync(join(root, path))) errors.push(`Fichier manquant : ${path}`);
 }
@@ -46,6 +46,10 @@ const html = read('www/index.html');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
 if (!scripts.length) errors.push('www/index.html : aucun script trouvé');
 scripts.forEach((code, index) => checkScript(`www/index.html script ${index + 1}`, code));
+// Tauri injecte un nonce dans style-src : 'unsafe-inline' est alors ignoré et les
+// attributs style inline générés en JS sont bloqués sous Windows (lignes superposées).
+// Les positions des listes virtuelles doivent passer par CSSOM (el.style.top).
+if (/style="top:\$\{/.test(html)) errors.push('www/index.html : top en attribut style inline (bloqué par la CSP Tauri), utiliser el.style.top');
 for (const path of ['www/sw.js', 'tools/android-native.mjs', 'tools/android-release.mjs', 'tools/make-icons.mjs', 'tools/check.mjs']) {
   if (!existsSync(join(root, path))) continue;
   const result = spawnSync(process.execPath, ['--check', join(root, path)], { encoding: 'utf8' });

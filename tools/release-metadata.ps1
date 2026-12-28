@@ -99,7 +99,7 @@ Lecteur multimédia local hors ligne : audio, vidéo et diaporama photo, sans co
 
 La **v1.0.0 fonctionne parfaitement** : c'est l'interface **verre classique**, complète, avec la file d'attente et tous les boutons affichés en permanence, et l'effet de verre bien présent partout. Elle reçoit quand même les mises à jour de personnalisation : tri et recherche dans Parcourir, boutons espacés dans l'explorateur et pourcentage de luminosité automatique réglable. Seule la nouvelle interface épurée n'y est pas. Si vous préférez cette interface d'origine, téléchargez la **v1.0.0**.
 
-La **v1.0.1** reprend la même base, avec une interface **beaucoup mieux travaillée et plus épurée** sur téléphone : image de fond dégagée, titre seul sur l'image, file d'attente en panneau à la demande et boutons espacés dans l'explorateur. Elle garde une plaque de verre réglable derrière le titre, les barres en verre et tous les réglages Verre (flou, saturation, opacité, brillance, teinte d'accent, réfraction). Elle ajoute aussi le tri et la recherche dans Parcourir et le pourcentage de luminosité automatique réglable. Les fonds animés par défaut (orbes, bulles, aurore, quand aucune photo n'est affichée) sont toujours en qualité maximale 2K, quel que soit le preset graphique choisi. Paroles synchronisées embarquées : si le fichier musique contient des paroles synchronisées dans ses métadonnées (LRC, par exemple écrites avec Automatag), elles s'affichent automatiquement à la place du titre, dans la plaque de verre, et défilent en suivant la lecture — aucun bouton, et sans paroles synchronisées le titre reste affiché comme avant. Si vous préférez l'interface épurée, téléchargez la **v1.0.1**.
+La **v1.0.1** reprend la même base, avec une interface **beaucoup mieux travaillée et plus épurée**, sur téléphone comme sur PC : image de fond dégagée, titre seul sur l'image, file d'attente et réglages en panneaux à la demande et boutons espacés dans l'explorateur. Elle garde une plaque de verre réglable derrière le titre, les barres en verre et tous les réglages Verre (flou, saturation, opacité, brillance, teinte d'accent, réfraction). Elle ajoute aussi le tri et la recherche dans Parcourir et le pourcentage de luminosité automatique réglable. Les fonds animés par défaut (orbes, bulles, aurore, quand aucune photo n'est affichée) sont toujours en qualité maximale 2K, quel que soit le preset graphique choisi. Paroles synchronisées embarquées : si le fichier musique contient des paroles synchronisées dans ses métadonnées (LRC, par exemple écrites avec Automatag), elles s'affichent automatiquement à la place du titre, dans la plaque de verre, et défilent en suivant la lecture — aucun bouton, et sans paroles synchronisées le titre reste affiché comme avant. Si vous préférez l'interface épurée, téléchargez la **v1.0.1**.
 
 ### ⚠️ Mode graphique « Beau » : téléphones très puissants uniquement
 
@@ -111,6 +111,12 @@ Le preset **Beau** (Réglages → Système → Mode graphique) pousse les effets
 2. Ouvrez le fichier APK sur le téléphone.
 3. Si Android le demande, autorisez temporairement l'installation depuis le navigateur ou le gestionnaire de fichiers utilisé.
 4. Pour une mise à jour, installez le nouvel APK par-dessus l'ancien sans désinstaller Glass Player.
+
+### Installation Windows
+
+Téléchargez ``Glass-Player-v$versionName-windows-x64-setup.exe`` depuis les fichiers de cette version et lancez-le. Version portable sans installation : ``Glass-Player-v$versionName-windows-x64-portable.exe``. Windows 10/11 64 bits, WebView2 requis (déjà présent sur Windows 11 et la plupart des Windows 10, sinon l'installateur le télécharge). Même interface et mêmes nouveautés que la version mobile.
+
+L'installateur Windows n'est pas signé : si Windows SmartScreen affiche un avertissement, cliquez sur Informations complémentaires puis Exécuter quand même. Vérifiez le SHA-256 dans ``checksums-windows.txt`` en cas de doute.
 
 ### Informations techniques
 

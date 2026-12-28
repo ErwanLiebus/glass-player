@@ -28,7 +28,7 @@ Glass Player lit vos fichiers audio, vidéo et photos directement depuis vos dos
 
 La **v1.0.0 fonctionne parfaitement** : c'est l'interface **verre classique**, complète, avec la file d'attente et tous les boutons affichés en permanence, et l'effet de verre bien présent partout. Elle reçoit quand même les mises à jour de personnalisation : tri et recherche dans Parcourir, boutons espacés dans l'explorateur et pourcentage de luminosité automatique réglable. Seule la nouvelle interface épurée n'y est pas. Si vous préférez cette interface d'origine, téléchargez la **v1.0.0**.
 
-La **v1.0.1** reprend la même base, avec une interface **beaucoup mieux travaillée et plus épurée** sur téléphone : image de fond dégagée, titre seul sur l'image, file d'attente en panneau à la demande et boutons espacés dans l'explorateur. Elle garde une plaque de verre réglable derrière le titre, les barres en verre et tous les réglages Verre (flou, saturation, opacité, brillance, teinte d'accent, réfraction). Elle ajoute aussi le tri et la recherche dans Parcourir et le pourcentage de luminosité automatique réglable. Les fonds animés par défaut (orbes, bulles, aurore, quand aucune photo n'est affichée) sont toujours en qualité maximale 2K, quel que soit le preset graphique choisi. Paroles synchronisées embarquées : si le fichier musique contient des paroles synchronisées dans ses métadonnées (LRC, par exemple écrites avec Automatag), elles s'affichent automatiquement à la place du titre, dans la plaque de verre, et défilent en suivant la lecture — aucun bouton, et sans paroles synchronisées le titre reste affiché comme avant. Si vous préférez l'interface épurée, téléchargez la **v1.0.1**.
+La **v1.0.1** reprend la même base, avec une interface **beaucoup mieux travaillée et plus épurée**, sur téléphone comme sur PC : image de fond dégagée, titre seul sur l'image, file d'attente et réglages en panneaux à la demande et boutons espacés dans l'explorateur. Elle garde une plaque de verre réglable derrière le titre, les barres en verre et tous les réglages Verre (flou, saturation, opacité, brillance, teinte d'accent, réfraction). Elle ajoute aussi le tri et la recherche dans Parcourir et le pourcentage de luminosité automatique réglable. Les fonds animés par défaut (orbes, bulles, aurore, quand aucune photo n'est affichée) sont toujours en qualité maximale 2K, quel que soit le preset graphique choisi. Paroles synchronisées embarquées : si le fichier musique contient des paroles synchronisées dans ses métadonnées (LRC, par exemple écrites avec Automatag), elles s'affichent automatiquement à la place du titre, dans la plaque de verre, et défilent en suivant la lecture — aucun bouton, et sans paroles synchronisées le titre reste affiché comme avant. Si vous préférez l'interface épurée, téléchargez la **v1.0.1**.
 
 ## Installer l'APK Android depuis GitHub
 
@@ -45,6 +45,22 @@ Chaque version publie aussi :
 - `release-notes.md` : notes et informations techniques de la version.
 
 L'APK est universel. La version Android minimale exacte est indiquée dans les notes de chaque Release et dans `metadata.json`.
+
+## Installer la version Windows depuis GitHub
+
+La version PC (Tauri) est publiée dans la **même Release** que l'APK Android, avec la même interface et les mêmes nouveautés.
+
+1. Ouvrez la page **Releases** du dépôt.
+2. Téléchargez `Glass-Player-vX.Y.Z-windows-x64-setup.exe` et lancez-le (installation pour l'utilisateur courant, sans droits administrateur). Une version portable sans installation, `Glass-Player-vX.Y.Z-windows-x64-portable.exe`, est aussi jointe.
+3. Windows 10/11 64 bits. Le moteur **WebView2** est requis : il est déjà présent sur Windows 11 et la plupart des Windows 10 ; sinon, l'installateur le télécharge automatiquement (connexion requise uniquement dans ce cas).
+4. L'installateur Windows n'est **pas signé** : si Windows SmartScreen affiche un avertissement, cliquez sur **Informations complémentaires** puis **Exécuter quand même**.
+5. En cas de doute, vérifiez le SHA-256 du fichier téléchargé par rapport à `checksums-windows.txt` joint à la Release :
+
+```powershell
+Get-FileHash .\Glass-Player-vX.Y.Z-windows-x64-setup.exe -Algorithm SHA256
+```
+
+Sur Windows, choisissez vos dossiers musique et photos avec le sélecteur de dossier : seuls les dossiers choisis sont lus, les fichiers ne sont ni copiés ni envoyés. La luminosité automatique y est un voile d'assombrissement dans la fenêtre (la baisse native de luminosité est propre à Android) et l'écran de veille diaporama fonctionne de la même façon.
 
 ## Permissions Android
 
@@ -124,6 +140,23 @@ Le mode d'emploi complet est dans [docs/PUBLICATION-GITHUB.md](docs/PUBLICATION-
 
 ### Windows
 
+Prérequis : Node.js 22 ou plus, Rust (cible `x86_64-pc-windows-msvc`) et les outils de génération Visual Studio C++.
+
+```powershell
+winget install --id Rustlang.Rustup -e
+rustup target add x86_64-pc-windows-msvc
+```
+
+Build de publication, depuis le dossier contenant `glass-player.zip` et `build-windows.bat` :
+
+```powershell
+.\build-windows.bat
+```
+
+Le script reconstruit le projet dans `C:\Projets\glass-player`, installe les dépendances, lance les contrôles, compile Tauri en release (installateur NSIS) et place dans `release-output\vX.Y.Z\` à côté du script : `Glass-Player-vX.Y.Z-windows-x64-setup.exe`, `Glass-Player-vX.Y.Z-windows-x64-portable.exe`, `checksums-windows.txt`, `metadata-windows.json` et `release-notes-windows.md` (paragraphe à ajouter dans la description de la Release). Journal complet dans `Documents\glass-player-windows-build.log`.
+
+Pour développer :
+
 ```powershell
 npm run icons
 npm run tauri:dev
@@ -140,7 +173,8 @@ glass-player/
 ├─ tools/                Icônes, contrôles, signature et métadonnées
 ├─ docs/                 Publication GitHub
 ├─ release.json          Nom, applicationId, version, versionCode, Android minimum
-├─ build-apk.bat         Reconstruction complète debug/release
+├─ build-apk.bat         Reconstruction complète Android debug/release
+├─ build-windows.bat     Reconstruction complète Windows Tauri release
 └─ package.json
 ```
 
