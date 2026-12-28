@@ -9,7 +9,7 @@ Glass Player lit vos fichiers audio, vidéo et photos directement depuis vos dos
 - Lecture audio et vidéo locale
 - File d'attente, playlists, recherche et sélection multiple
 - Bibliothèque Android **Parcourir / Titres / Playlists**
-- Diaporama photo en fond avec fondu et mouvement léger
+- Diaporama photo en fond avec fondu et mouvement léger ; remplissage du fond réglable (**Réglages → Fond → Remplissage du fond**) : **Recadrer** remplit l'écran en coupant les bords, **Flou latéral** affiche l'image entière et nette au centre (par exemple une image portrait 9:16 sur un écran PC 16:9) avec les côtés remplis par la même image zoomée et floutée, façon TikTok. Flou latéral par défaut sur PC, recadrage par défaut sur téléphone
 - Interface en verre dépoli, modes graphiques **Auto / Éco / Perfs / Beau** (voir l'avertissement ci-dessous)
 - Dans **Parcourir** : tri des fichiers **A → Z / Z → A / récents d'abord / anciens d'abord** et recherche par nom de fichier dans le dossier ouvert
 - Fondu enchaîné, vitesse de lecture, graves/aigus et minuterie d'arrêt
@@ -60,7 +60,7 @@ La version PC (Tauri) est publiée dans la **même Release** que l'APK Android, 
 Get-FileHash .\Glass-Player-vX.Y.Z-windows-x64-setup.exe -Algorithm SHA256
 ```
 
-Sur Windows, choisissez vos dossiers musique et photos avec le sélecteur de dossier : seuls les dossiers choisis sont lus, les fichiers ne sont ni copiés ni envoyés. La luminosité automatique y est un voile d'assombrissement dans la fenêtre (la baisse native de luminosité est propre à Android) et l'écran de veille diaporama fonctionne de la même façon.
+Sur Windows, choisissez vos dossiers musique et photos avec le sélecteur de dossier : seuls les dossiers choisis sont lus, les fichiers ne sont ni copiés ni envoyés. La luminosité automatique y est un voile d'assombrissement dans la fenêtre (la baisse native de luminosité est propre à Android) et l'écran de veille diaporama fonctionne de la même façon. Les images de fond portrait s'affichent entières avec le flou latéral par défaut, sans script ni dépendance à installer. Appuyez sur **F11** pour passer en plein écran (la barre de titre Windows, qui resterait à pleine luminosité pendant le diaporama assombri, est alors masquée) ; **F11** ou **Échap** pour revenir en fenêtré.
 
 ## Permissions Android
 

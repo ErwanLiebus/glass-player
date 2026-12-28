@@ -19,9 +19,24 @@
 html,body{height:100%}
 body{overflow:hidden;font:14px/1.45 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--fg);transition:color .35s;
  background:radial-gradient(60% 60% at 18% 20%,#3b5bdb66,transparent),radial-gradient(50% 50% at 82% 72%,#c2255c55,transparent),#0b0d14}
-.bg{position:fixed;inset:-5%;z-index:-3;background:center/cover no-repeat;opacity:0;transition:opacity var(--fade) ease;filter:var(--bgf,none);will-change:opacity,transform}
+.bg{position:fixed;inset:-5%;z-index:-3;opacity:0;transition:opacity var(--fade) ease;filter:var(--bgf,none);will-change:opacity,transform;overflow:hidden}
+.bg i{position:absolute;display:block;background:center/cover no-repeat}
+.bg .bgm{inset:0}
+.bg .bgb{inset:-6%;opacity:0;filter:blur(42px) saturate(1.25) brightness(.72);transform:scale(1.08)}
+body.q-perf .bg .bgb{filter:blur(28px) saturate(1.2) brightness(.72)}
+body.eco .bg .bgb{filter:blur(20px) saturate(1.15) brightness(.72)}
+/* Flou latéral (façon TikTok) : image entière en contain, nette et centrée,
+   côtés vides remplis par la même image zoomée, floutée et assombrie.
+   Le mouvement léger ne touche que le flou de fond, jamais l'image entière. */
+.bg.fit{inset:0}
+.bg.fit .bgb{opacity:1}
+.bg.fit .bgm{background-size:contain;filter:drop-shadow(0 0 36px rgba(0,0,0,.45))}
 .bg.kb{animation:kb var(--kbdur) linear forwards}
+.bg.fit.kb{animation:none}
+.bg.fit.kb .bgb{animation:kbfill var(--kbdur) linear forwards}
 @keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--kb)) translate(var(--tx,0),var(--ty,0))}}
+@keyframes kbfill{from{transform:scale(1.08) translate(0,0)}to{transform:scale(calc(var(--kb)*1.08)) translate(var(--tx,0),var(--ty,0))}}
+@media(prefers-reduced-motion:reduce){.bg.fit.kb .bgb{animation:none}}
 #shade{position:fixed;inset:0;z-index:-2;background:#000;opacity:var(--dim);transition:opacity var(--fade);will-change:opacity}
 .glass{position:relative;isolation:isolate;border-radius:var(--r);
  background:
@@ -404,7 +419,7 @@ body.land #lbtabs button{min-height:48px}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas><div class="bg" id="b0"></div><div class="bg" id="b1"></div><div id="shade"></div>
+<canvas id="fx"></canvas><div class="bg" id="b0"><i class="bgb"></i><i class="bgm"></i></div><div class="bg" id="b1"><i class="bgb"></i><i class="bgm"></i></div><div id="shade"></div>
 <div id="app">
  <nav id="topbar"><button id="qbtn">File d’attente</button><span class="sp"></span><button id="libbtn">Parcourir</button><button class="ic" id="gear2" data-icon="sliders" aria-label="Réglages"></button></nav>
  <aside class="glass" id="pl">
@@ -499,6 +514,7 @@ const UI=[
  ['anim','Fond animé (sans photo)','s',['orbs|Orbes','glass|Bulles','aurora|Aurore','off|Fixe'],0,0,'','orbs'],
  ['dim','Assombrissement','r',0,80,1,' %',30],
  ['bgblur','Flou de la photo','r',0,30,1,' px',0],
+ ['bgfit','Remplissage du fond','s',['crop|Recadrer','blur|Flou latéral'],0,0,'','blur'],
  ['slide','Intervalle entre photos','r',3,60,1,' s',10],
  ['sfade','Durée du fondu','r',0,8,.5,' s',3],
  ['motion','Mouvement léger','c',0,0,0,'',true],
@@ -540,7 +556,7 @@ const GPU=(()=>{                                  /* détection WebGL, repli sû
 const quality=()=>S.profile=='eco'?'eco':S.profile=='perf'?'perf':S.profile=='beau'?'beau':PHONE.matches?'eco':GPU.kind=='dedicated'?'beau':'perf';   /* Auto : téléphone → Éco, GPU dédié → Beau, sinon Perfs */
 const PHONE=matchMedia('(max-width:800px),(max-height:480px) and (pointer:coarse)');
 const S={v:1,vol:.8,shuf:false,rep:false,eco:false};
-const defaults=()=>{UI.forEach(u=>Array.isArray(u)&&(S[u[0]]=u[7]));if(PHONE.matches)Object.assign(S,{tint:24,dim:15,viz:false})};
+const defaults=()=>{UI.forEach(u=>Array.isArray(u)&&(S[u[0]]=u[7]));if(PHONE.matches)Object.assign(S,{tint:24,dim:15,viz:false,bgfit:'crop'})   /* téléphone : recadrage par défaut ; PC : flou latéral */};
 const skey=()=>'gp-shadow-'+(PHONE.matches?'phone':'desk');   /* un jeu de réglages par profil */
 function sanitize(){
  const raw={...S};defaults();
@@ -596,7 +612,7 @@ P.oninput=e=>{
  if(k=='autoveil'||k=='idleSec'||k=='idleBright'||k=='saverOn'||k=='saverSec')idleSettingsChanged(k);
  if(k=='motion'||k=='eco')applyMotion();
 };
-P.onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;S[b.parentNode.id.slice(2)]=b.dataset.v;apply(true);applyMotion();fxSize()};
+P.onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.id.slice(2);S[k]=b.dataset.v;apply(true);applyMotion();fxSize();if(k=='bgfit')repaintBg()};
 
 function applyTone(){                            /* seules 5 variables changent à chaque changement de ton */
  const V=(k,v)=>root.setProperty('--'+k,v),lite=S.adapt&&bg.tone=='dark';   /* photo claire → texte sombre */
@@ -1151,11 +1167,12 @@ if('mediaSession' in navigator){
 }
 
 /* ===== 5. Photos de fond ===== */
-const bg={list:[],keys:new Set(),pi:0,layer:0,timer:0,tone:'light',tt:0,gen:0,busy:false,thumbs:[],els:[$('#b0'),$('#b1')]};
+const bg={list:[],keys:new Set(),pi:0,layer:0,timer:0,tone:'light',tt:0,gen:0,busy:false,thumbs:[],cur:null,els:[$('#b0'),$('#b1')]};
 async function lum(p){                          /* luminosité + point d’intérêt, hors fil principal, mis en cache */
  if(p.l!=null)return p.l;
  let bm;
- try{bm=await bitmapOf(p,32)}catch(e){p.fx=p.fy=.5;return p.l=.3}
+ try{bm=await bitmapOf(p,32)}catch(e){p.fx=p.fy=.5;p.ar=0;return p.l=.3}
+ p.ar=bm.width/bm.height;   /* format de l'image : sert au flou latéral */
  const w=32,h=Math.max(8,Math.min(64,Math.round(32*bm.height/bm.width)));
  const c=document.createElement('canvas');c.width=w;c.height=h;
  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bm,0,0,w,h);bm.close&&bm.close();
@@ -1166,6 +1183,20 @@ async function lum(p){                          /* luminosité + point d’inté
  p.fx=Math.min(.7,Math.max(.3,.6*(gx/gs/(w-1))+.2));
  p.fy=Math.min(.7,Math.max(.2,.55*(gy/gs/(h-1))+.171));   /* léger biais vers le haut (visages) */
  return p.l=s/(w*h)/255;
+}
+function bgFit(p){                              /* flou latéral seulement si le format ne remplit pas l'écran */
+ if(S.bgfit!='blur'||!p||!p.ar)return false;
+ const va=innerWidth/innerHeight;
+ return Math.max(p.ar/va,va/p.ar)>1.04;         /* écart de format > 4 % : sinon le recadrage est quasi invisible */
+}
+function paintBg(n,p){                          /* peint une couche : flou de remplissage + image principale */
+ const fit=bgFit(p),u=`url("${p.u}")`;
+ n.children[0].style.backgroundImage=fit?u:'none';
+ const m=n.children[1];m.style.backgroundImage=u;m.style.backgroundPosition=fit?'50% 50%':`${p.fx*100}% ${p.fy*100}%`;   /* flou latéral : image entière centrée ; sinon cover + centrage intelligent */
+ n.classList.toggle('fit',fit);
+}
+function repaintBg(){                           /* réglage ou taille d'écran changés : repeindre sans avancer le diaporama */
+ if(bg.cur)bg.els.forEach(e=>{if(e.style.opacity=='1')paintBg(e,bg.cur)});
 }
 async function slideshow(){
  if(document.hidden||bg.busy)return;             /* écran éteint ou décodage en cours : pas d'empilement */
@@ -1179,13 +1210,13 @@ async function slideshow(){
   try{l=await lum(cand);p=cand;break}catch(e){cand.bad=true;logErr('fond illisible : '+cand.n)}
  }
  if(!p){                                        /* aucune image lisible : repli propre sur le fond animé */
-  bg.els.forEach(e=>{e.style.opacity=0;e.classList.remove('kb')});
+  bg.cur=null;bg.els.forEach(e=>{e.style.opacity=0;e.classList.remove('kb')});
   clearTimeout(bg.tt);bg.tone='light';applyTone();fx.dirty=true;return;
  }
  if(gen!=bg.gen||!bg.list.includes(p)||(!S.usephoto&&idle.stage!=2))return;
  const n=bg.els[bg.layer],o=bg.els[1-bg.layer];bg.layer=1-bg.layer;
  p.u=p.u||p.f.src||URL.createObjectURL(p.f);
- n.style.backgroundImage=`url("${p.u}")`;n.style.backgroundPosition=`${p.fx*100}% ${p.fy*100}%`;   /* cover + centrage intelligent */
+ bg.cur=p;paintBg(n,p);
  n.classList.remove('kb');
  n.style.setProperty('--tx',(Math.random()*4-2)+'%');n.style.setProperty('--ty',(Math.random()*4-2)+'%');
  void n.offsetWidth;
@@ -1209,7 +1240,7 @@ function renderPhotos(){
 }
 function refreshPhotos(){bg.gen++;
  renderPhotos();restartTimer();
- if(bg.list.length)slideshow();else{bg.els.forEach(e=>{e.style.opacity=0;e.classList.remove('kb')});clearTimeout(bg.tt);bg.tone='light';applyTone()}
+ if(bg.list.length)slideshow();else{bg.cur=null;bg.els.forEach(e=>{e.style.opacity=0;e.classList.remove('kb')});clearTimeout(bg.tt);bg.tone='light';applyTone()}
 }
 function addPhotos(fs){
  const first=!bg.list.length,was=bg.list.length;
@@ -1243,9 +1274,41 @@ $('#vol').oninput=e=>{pct(e.target);S.vol=+e.target.value;mg.gain.value=S.vol;vi
 $('#gear').onclick=()=>{$('#set').classList.toggle('open');tab(curTab,true)};
 $('#cls').onclick=()=>$('#set').classList.remove('open');
 $('#rst').onclick=()=>{clearTimeout(sleepTm);defaults();S.sleep=0;wake(true);apply(true);applyMotion();photoUse();restartTimer()};
+/* Plein écran F11 (Windows Tauri surtout) : la barre de titre Windows reste à pleine
+   luminosité pendant le diaporama assombri, F11 la masque et le voile #veil (fixed,
+   inset:0) couvre alors tout l'écran. API fenêtre Tauri si présente (permission
+   core:window:allow-set-fullscreen), sinon Fullscreen API web. Manuel uniquement,
+   jamais forcé au démarrage du diaporama. */
+let fsOn=false;
+async function setFs(on){
+ const tw=window.__TAURI__&&window.__TAURI__.window&&window.__TAURI__.window.getCurrentWindow?window.__TAURI__.window.getCurrentWindow():null;
+ try{
+  if(tw){await tw.setFullscreen(on);fsOn=on}
+  else if(on){await document.documentElement.requestFullscreen();fsOn=true}
+  else{if(document.fullscreenElement)await document.exitFullscreen();fsOn=false}
+ }catch(err){/* plein écran refusé : on reste en fenêtré, sans casser le reste */}
+}
+async function toggleFs(){
+ const tw=window.__TAURI__&&window.__TAURI__.window&&window.__TAURI__.window.getCurrentWindow?window.__TAURI__.window.getCurrentWindow():null;
+ let cur=fsOn;
+ if(tw){try{cur=await tw.isFullscreen()}catch(err){}}
+ else cur=!!document.fullscreenElement;
+ setFs(!cur);
+}
+addEventListener('fullscreenchange',()=>{if(!window.__TAURI__)fsOn=!!document.fullscreenElement});
+/* Capture + stopPropagation pour F11 : pendant l'écran de veille, le gestionnaire
+   d'inactivité avalerait la touche et réveillerait l'interface ; F11 doit basculer
+   le plein écran sans réveiller le diaporama. */
+addEventListener('keydown',e=>{
+ if(e.code=='F11'){e.preventDefault();e.stopPropagation();if(!e.repeat)toggleFs()}
+},true);
 addEventListener('keydown',e=>{
  if(/INPUT|SELECT/.test(e.target.tagName))return;
- if(e.code=='Escape'){$('#set').classList.remove('open');$('#pl').classList.remove('open')}
+ if(e.code=='Escape'){
+  const panels=$('#set').classList.contains('open')||$('#pl').classList.contains('open');
+  $('#set').classList.remove('open');$('#pl').classList.remove('open');
+  if(!panels&&fsOn)setFs(false);   /* Échap : panneaux d'abord, plein écran ensuite */
+ }
  if(e.code=='Space'){e.preventDefault();toggle()}
  if(e.code=='ArrowRight')go(1);if(e.code=='ArrowLeft')go(-1);
 });
@@ -1338,7 +1401,7 @@ function fxLoop(now){
 }
 function photoUse(){
  if(S.usephoto){if(bg.list.length){slideshow();restartTimer()}}
- else{bg.gen++;clearInterval(bg.timer);clearTimeout(bg.tt);bg.els.forEach(e=>{e.style.opacity=0;e.classList.remove('kb')});bg.tone='light';applyTone()}
+ else{bg.gen++;clearInterval(bg.timer);clearTimeout(bg.tt);bg.cur=null;bg.els.forEach(e=>{e.style.opacity=0;e.classList.remove('kb')});bg.tone='light';applyTone()}
  fx.dirty=true;
 }
 let pt=0;const schedPhotos=()=>{if(!pt)pt=setTimeout(()=>{pt=0;renderPhotos()},200)};
@@ -1349,7 +1412,7 @@ function onResize(){
  cancelAnimationFrame(rz);
  rz=requestAnimationFrame(()=>{
   document.body.classList.toggle('land',innerWidth>innerHeight);
-  fxSize();renderQueue();apply();
+  fxSize();renderQueue();apply();repaintBg();
  });
 }
 addEventListener('resize',onResize);addEventListener('orientationchange',onResize);

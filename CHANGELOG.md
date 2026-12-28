@@ -12,6 +12,8 @@
 - Tri Récents/Anciens : date d'ajout calculée comme la plus ancienne des dates de création et de modification du fichier, pour rester juste sous Windows quand un dossier copié en masse donne la même date de création à tous les fichiers.
 - Windows (Tauri) : la version PC 1.0.1 embarque la même interface et les mêmes nouveautés que le mobile (interface épurée, plaque de verre et réglages Verre, fonds animés 2K, paroles synchronisées). Publication en installateur NSIS x64 et exe portable joints à la même Release GitHub, avec `checksums-windows.txt` ; build reproductible avec `build-windows.bat` (très verbeux, journal dans Documents).
 - Windows : le voile d'assombrissement de la luminosité automatique reste appliqué pendant l'écran de veille diaporama, au pourcentage réglé, au lieu de revenir à pleine luminosité.
+- Fond photo : nouveau réglage **Réglages → Fond → Remplissage du fond** (**Recadrer** / **Flou latéral**). En flou latéral, une image dont le format ne remplit pas l'écran (par exemple portrait 9:16 sur PC 16:9) s'affiche entière, nette et centrée, sans recadrage ni déformation, et les côtés vides sont remplis par la même image zoomée, floutée et assombrie, façon TikTok. Actif par défaut sur PC, recadrage par défaut sur téléphone ; s'applique au fond principal et au diaporama d'écran de veille, aucun script ni dépendance à installer.
+- Windows : **F11** bascule le plein écran (permission Tauri limitée à `core:window:allow-set-fullscreen`), y compris pendant l'écran de veille diaporama sans le réveiller ; la barre de titre Windows à pleine luminosité est masquée et le voile couvre tout l'écran. F11 ou Échap (panneaux fermés d'abord) pour revenir en fenêtré. Jamais forcé automatiquement.
 
 ## 1.0.0 — première version publique envisagée
 

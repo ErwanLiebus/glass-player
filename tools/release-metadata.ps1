@@ -94,6 +94,7 @@ Lecteur multimédia local hors ligne : audio, vidéo et diaporama photo, sans co
 
 - Parcourir : tri des fichiers du dossier (A → Z, Z → A, récents d'abord, anciens d'abord) et recherche par nom de fichier dans le dossier ouvert.
 - Luminosité automatique : pourcentage réglable de 1 à 100 % après le délai (1 % par défaut), conservé pendant le diaporama d'écran de veille.
+- Fond photo : réglage **Remplissage du fond** (Réglages → Fond) : **Flou latéral** affiche une image dont le format ne remplit pas l'écran entière et nette au centre, côtés remplis par la même image zoomée et floutée, façon TikTok (par défaut sur PC) ; **Recadrer** garde l'ancien comportement (par défaut sur téléphone).
 
 ### Quelle version choisir ?
 
@@ -114,7 +115,7 @@ Le preset **Beau** (Réglages → Système → Mode graphique) pousse les effets
 
 ### Installation Windows
 
-Téléchargez ``Glass-Player-v$versionName-windows-x64-setup.exe`` depuis les fichiers de cette version et lancez-le. Version portable sans installation : ``Glass-Player-v$versionName-windows-x64-portable.exe``. Windows 10/11 64 bits, WebView2 requis (déjà présent sur Windows 11 et la plupart des Windows 10, sinon l'installateur le télécharge). Même interface et mêmes nouveautés que la version mobile.
+Téléchargez ``Glass-Player-v$versionName-windows-x64-setup.exe`` depuis les fichiers de cette version et lancez-le. Version portable sans installation : ``Glass-Player-v$versionName-windows-x64-portable.exe``. Windows 10/11 64 bits, WebView2 requis (déjà présent sur Windows 11 et la plupart des Windows 10, sinon l'installateur le télécharge). Même interface et mêmes nouveautés que la version mobile. F11 bascule le plein écran (utile pendant l'écran de veille diaporama assombri : la barre de titre Windows est masquée), F11 ou Échap pour revenir en fenêtré. Les images de fond portrait s'affichent entières avec le flou latéral par défaut, sans rien à installer.
 
 L'installateur Windows n'est pas signé : si Windows SmartScreen affiche un avertissement, cliquez sur Informations complémentaires puis Exécuter quand même. Vérifiez le SHA-256 dans ``checksums-windows.txt`` en cas de doute.
 
