@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1
+
+- Parcourir : tri des fichiers du dossier ouvert (A → Z, Z → A, récents d'abord, anciens d'abord, d'après la date d'ajout), choix mémorisé ; la sélection multiple et l'ajout en playlist suivent l'ordre affiché.
+- Parcourir : recherche par nom de fichier dans le dossier ouvert, insensible aux accents ; recherche Titres également insensible aux accents.
+- Luminosité automatique : le pourcentage après le délai est réglable de 1 à 100 % (1 % par défaut) au lieu d'être bloqué à 1 %, et le diaporama d'écran de veille conserve ce pourcentage.
+- Ergonomie revue : explorateur et réglages avec zones d'appui d'au moins 44 px, boutons espacés et groupés, lignes de l'explorateur à 64 px ; écran principal téléphone épuré (image de fond dégagée, file d'attente en panneau à la demande, barre haute discrète, contrôles de lecture allégés) avec une plaque de verre réglable derrière le titre et les réglages Verre conservés (flou, saturation, opacité, brillance, teinte d'accent, réfraction), barres en verre réactives à ces réglages.
+- Fonds animés par défaut (orbes, bulles, aurore, sans photo) : toujours rendus en qualité maximale 2K (résolution native de l'écran, côté long plafonné à 2560 px, détails et fluidité au niveau maximal), quel que soit le preset graphique choisi ; le preset ne contrôle plus que le verre, les reflets, la réfraction et les animations d'interface.
+- Paroles synchronisées embarquées : si le fichier musique contient des paroles synchronisées dans ses métadonnées (LRC, par exemple écrites avec Automatag), elles s'affichent automatiquement à la place du titre, dans la plaque de verre, et défilent en suivant la lecture — aucun bouton, et sans paroles synchronisées le titre reste affiché comme avant. Formats lus : MP3 (ID3 USLT/SYLT), FLAC et OGG/Opus (LYRICS/SYNCEDLYRICS), M4A/MP4 (©lyr), WAV (chunk ID3).
+- Documentation : avertissement explicite sur le mode graphique « Beau », réservé aux téléphones très puissants (exemple : inutilisable sur Redmi Note 15 Pro 5G).
+
 ## 1.0.0 — première version publique envisagée
 
 - Lecteur local audio, vidéo et diaporama photo.

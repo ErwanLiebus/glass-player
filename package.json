@@ -1,6 +1,6 @@
 {
   "name": "glass-player",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Lecteur multimédia local hors ligne Liquid Glass : Android, Windows et PWA, sans publicité ni suivi",

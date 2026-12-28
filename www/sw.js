@@ -1,7 +1,7 @@
 /* Service worker léger : met seulement l’interface en cache (ouverture hors ligne).
    Il ne touche pas aux fichiers audio/vidéo/photos locaux (blob: ou flux Range).
    Changer CACHE pour forcer une mise à jour. */
-const CACHE = 'glass-player-v5';
+const CACHE = 'glass-player-v9';
 const CACHE_PREFIX = 'glass-player-';
 const SHELL = ['./', './index.html', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/icon.svg'];

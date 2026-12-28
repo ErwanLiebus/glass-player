@@ -24,6 +24,8 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Locale;
@@ -54,6 +56,16 @@ public class StoragePlugin extends Plugin {
         if (Build.VERSION.SDK_INT >= 30) return Environment.isExternalStorageManager();
         return ContextCompat.checkSelfPermission(getContext(), Manifest.permission.READ_EXTERNAL_STORAGE)
                 == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** Date d'ajout du fichier (création) en ms, 0 si indisponible (Android < 8 ou erreur). */
+    private long createdMs(File f) {
+        if (Build.VERSION.SDK_INT < 26) return 0;
+        try {
+            return Files.readAttributes(f.toPath(), BasicFileAttributes.class).creationTime().toMillis();
+        } catch (Exception e) {
+            return 0;
+        }
     }
 
     private JSObject entry(String name, String path) {
@@ -153,6 +165,7 @@ public class StoragePlugin extends Plugin {
                 JSObject o = entry(n, f.getAbsolutePath());
                 o.put("size", f.length());
                 o.put("mod", f.lastModified());
+                o.put("ct", createdMs(f));
                 files.put(o);
             }
         }
@@ -208,6 +221,7 @@ public class StoragePlugin extends Plugin {
                 o.put("rel", abs.substring(Math.min(rootLen + 1, abs.length())));
                 o.put("size", f.length());
                 o.put("mod", f.lastModified());
+                o.put("ct", createdMs(f));
                 out.put(o);
             }
         }

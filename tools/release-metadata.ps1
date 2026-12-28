@@ -92,7 +92,18 @@ Lecteur multimédia local hors ligne : audio, vidéo et diaporama photo, sans co
 
 ### Nouveautés
 
-- À compléter avant publication.
+- Parcourir : tri des fichiers du dossier (A → Z, Z → A, récents d'abord, anciens d'abord) et recherche par nom de fichier dans le dossier ouvert.
+- Luminosité automatique : pourcentage réglable de 1 à 100 % après le délai (1 % par défaut), conservé pendant le diaporama d'écran de veille.
+
+### Quelle version choisir ?
+
+La **v1.0.0 fonctionne parfaitement** : c'est l'interface **verre classique**, complète, avec la file d'attente et tous les boutons affichés en permanence, et l'effet de verre bien présent partout. Elle reçoit quand même les mises à jour de personnalisation : tri et recherche dans Parcourir, boutons espacés dans l'explorateur et pourcentage de luminosité automatique réglable. Seule la nouvelle interface épurée n'y est pas. Si vous préférez cette interface d'origine, téléchargez la **v1.0.0**.
+
+La **v1.0.1** reprend la même base, avec une interface **beaucoup mieux travaillée et plus épurée** sur téléphone : image de fond dégagée, titre seul sur l'image, file d'attente en panneau à la demande et boutons espacés dans l'explorateur. Elle garde une plaque de verre réglable derrière le titre, les barres en verre et tous les réglages Verre (flou, saturation, opacité, brillance, teinte d'accent, réfraction). Elle ajoute aussi le tri et la recherche dans Parcourir et le pourcentage de luminosité automatique réglable. Les fonds animés par défaut (orbes, bulles, aurore, quand aucune photo n'est affichée) sont toujours en qualité maximale 2K, quel que soit le preset graphique choisi. Paroles synchronisées embarquées : si le fichier musique contient des paroles synchronisées dans ses métadonnées (LRC, par exemple écrites avec Automatag), elles s'affichent automatiquement à la place du titre, dans la plaque de verre, et défilent en suivant la lecture — aucun bouton, et sans paroles synchronisées le titre reste affiché comme avant. Si vous préférez l'interface épurée, téléchargez la **v1.0.1**.
+
+### ⚠️ Mode graphique « Beau » : téléphones très puissants uniquement
+
+Le preset **Beau** (Réglages → Système → Mode graphique) pousse les effets de verre, reflets et animations au maximum. Ne l'activez que sur un téléphone **haut de gamme très puissant**. Sur un téléphone milieu de gamme, il provoque de forts ralentissements et des bugs d'affichage : par exemple, sur un **Redmi Note 15 Pro 5G**, le mode Beau rame beaucoup et n'est pas utilisable au quotidien. Sur ce type d'appareil, laissez le mode sur **Auto** (recommandé), **Éco** ou **Perfs**.
 
 ### Installation Android
 

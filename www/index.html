@@ -61,6 +61,12 @@ li.on{background:rgba(255,255,255,.16);font-weight:600;box-shadow:inset 3px 0 va
 #big{position:relative}
 #big h1{font-size:clamp(28px,4.2vw,60px);font-weight:650;letter-spacing:-.025em;line-height:1.1;max-width:18ch;margin:auto;text-shadow:0 2px 24px var(--fgs)}
 #big p{opacity:.6;margin-top:14px}
+#lyr{max-width:min(92vw,640px);margin:auto}
+#lyr .ly{opacity:.45;font-size:clamp(14px,2.2vw,19px);line-height:1.35;min-height:1.35em;overflow-wrap:anywhere;text-shadow:0 1px 10px var(--fgs);transition:opacity .35s}
+#lyr .ly.cur{opacity:1;font-size:clamp(22px,4vw,38px);font-weight:650;letter-spacing:-.01em;line-height:1.25;min-height:1.25em;margin:8px 0;text-shadow:0 2px 24px var(--fgs)}
+#lyr .ly.cur.pop{animation:lypop .45s ease}
+@keyframes lypop{from{opacity:.15;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.lyrics #ttl{display:none}
 #stage:has(#vid:not([hidden])){-webkit-backdrop-filter:none;backdrop-filter:none}
 #bar{grid-column:1/-1;display:grid;grid-template-columns:minmax(120px,240px) auto 1fr auto;gap:22px;align-items:center;padding:14px 24px}
 #now{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
@@ -177,6 +183,8 @@ body.q-beau:not(.eco) .glass::before{background:conic-gradient(from var(--a),rgb
 #lbtools{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px}
 #lbtools:empty{display:none}
 #lbtools button{padding:6px 12px;font-size:13px}
+#lbtools button.on{background:var(--accent);color:#0a1020;text-shadow:none}
+#lbtools .lbsortlbl{align-self:center;font-size:12px;opacity:.65}
 #lbsearch{padding:4px 12px}
 #lbsearch input,#askv{width:100%;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:inherit;font:inherit;outline:none}
 #lblist{flex:1;min-height:0;overflow:auto;padding:0 8px;overscroll-behavior:contain}
@@ -226,20 +234,139 @@ body.screensaver #app,body.screensaver #set,body.screensaver #lb,body.screensave
 body.screensaver .bg{inset:0}
 body.screensaver.has-photos #fx{opacity:0}
 @media(prefers-reduced-motion:reduce){.bg.kb{animation:none}}
+
+/* ===== Ergonomie tactile (1.0.1) : zones d'appui >= 44 px, boutons espacés et groupés =====
+   Règle : aucun bouton collé à un autre ; chaque groupe est séparé visuellement
+   (actions, tri, recherche, sélection, onglets) pour savoir quoi toucher. */
+[hidden]{display:none!important}
+button{min-height:44px;padding:10px 16px;font-size:14px;line-height:1.2;text-align:center}
+.ic{width:48px;height:48px;padding:0;flex:none}
+#pp{width:60px;height:60px}
+#ctl{gap:12px}#vo{gap:12px}
+input[type=range]{height:36px}
+input[type=range]::-webkit-slider-runnable-track{height:6px}
+input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px}
+input[type=checkbox]{width:52px;height:32px}
+input[type=checkbox]::after{width:26px;height:26px}
+input[type=checkbox]:checked::after{transform:translateX(20px)}
+/* File d'attente */
+#pl header{gap:10px;padding:16px 16px 10px}
+#pl header .row{gap:10px}
+#pl header button{flex:1 1 auto}
+#sorts{gap:10px;padding:2px 16px 12px;font-size:13px}
+#sorts span{flex:1 1 100%;opacity:.65;font-weight:600}
+#sorts button{flex:1 1 28%;padding:10px 8px;font-size:13px}
+#lib,#libp{gap:10px;padding:0 16px 12px}
+#lib button,#libp button{flex:1 1 40%;padding:10px 12px;font-size:13px}
+#vs li{height:var(--row,44px);display:flex;align-items:center;padding:0 14px}
+/* Réglages (déjà corrects, juste alignés sur la même règle) */
+#tabs,.seg{gap:6px;padding:6px}
+#tabs button,.seg button{min-height:48px;padding:10px 10px;font-size:14px}
+.fld{padding:14px 4px}
+.row{gap:10px}
+.row button{flex:1 1 auto}
+#phl li{padding:6px 8px;align-items:center}
+#phl button{min-height:40px;padding:6px 12px}
+/* Explorateur intégré : en-tête, actions, tri, recherche, lignes, sélection, onglets */
+#lb>header{gap:10px;padding:12px 12px 6px}
+#lbt{font-size:17px;text-align:left;padding-left:2px}
+#lbsel{min-height:48px;padding:10px 16px;font-weight:600}
+#lbtools{gap:10px;padding:8px 12px}
+#lbtools button{flex:1 1 30%;min-height:48px;padding:10px 12px;font-size:14px}
+#lbtools .lbsortlbl{flex:1 1 100%;margin-top:6px;font-size:13px;font-weight:600;opacity:.65}
+#lbtools button[data-sort]{flex:1 1 21%;border-radius:14px;padding:10px 6px}
+#lbtools button.on{font-weight:700}
+#lbsearch{padding:6px 12px 10px}
+#lbsearch input{min-height:52px;padding:12px 18px;font-size:16px}
+#lblist{padding:0 10px}
+.lbr{height:64px;gap:14px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.lbr .tt b{font-size:15px}
+.lbr .tt small{font-size:12.5px;margin-top:2px}
+.lbr .mb{width:48px;height:48px}
+.lbr.h{height:64px;padding-bottom:10px;font-size:13px;font-weight:600}
+#lbselbar{gap:10px;padding:12px}
+#lbselbar b{flex:1 1 100%;font-size:14px}
+#lbselbar button{flex:1 1 30%;min-height:48px;padding:10px 10px;font-size:14px}
+#lbtabs{gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#lbtabs button{min-height:56px;border-radius:16px;font-size:15px;font-weight:600;padding:12px 8px}
+/* Feuilles d'actions et saisie */
+#sheetbox,#askbox{padding:14px}
+#sheetbox .sr{padding:16px;font-size:16px;border-radius:14px}
+.sht{padding:12px 16px;font-size:16px}
+#askv{min-height:52px;font-size:16px;padding:12px 18px}
+#askbox .row button{min-height:52px;font-size:15px}
+@media(max-width:800px),(max-height:480px) and (pointer:coarse){
+ .ic{width:52px;height:52px}#pp{width:64px;height:64px}
+ #ctl{justify-content:space-between;gap:8px}
+ #sorts button{flex:1 1 30%}
+ #lbtools button{flex:1 1 42%}
+ #lbtools button[data-sort]{flex:1 1 21%}
+}
+body.land .ic{width:44px;height:44px}body.land #pp{width:52px;height:52px}
+body.land #pl header button,body.land #sorts button{min-height:40px;padding:8px 10px;font-size:12.5px}
+body.land #lbtools button{min-height:44px}
+body.land #lbtabs button{min-height:48px}
+
+/* ===== Écran principal épuré (téléphone portrait) =====
+   Au lancement : l'image de fond respire. File d'attente et ses boutons de tri
+   vivent dans un panneau qui s'ouvre à la demande, pas sur l'écran principal.
+   Restent visibles : une barre haute discrète, le titre, la lecture. */
+#topbar{display:none}
+#qclose{display:none}
+@media(min-width:801px){
+ #bar .ic{background:rgba(255,255,255,.06);border-color:transparent}
+ #bar #pp{background:rgba(255,255,255,.16)}
+ #sorts button,#pl header button{min-height:40px;padding:8px 12px;font-size:12.5px}
+}
+@media(max-width:800px) and (orientation:portrait){
+ #app{grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+ #topbar{display:flex;align-items:center;gap:8px;order:-2}
+ #topbar .sp{flex:1}
+ #topbar button{min-height:44px;padding:8px 14px;font-size:13px;background:linear-gradient(180deg,rgba(255,255,255,calc(var(--tint) + .05)),rgba(255,255,255,var(--tint))),rgba(10,12,20,.32);border-color:rgba(255,255,255,calc(.1 + var(--shine) * .2));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat)) brightness(1.06);backdrop-filter:blur(var(--blur)) saturate(var(--sat)) brightness(1.06)}
+ #topbar .ic{width:44px;height:44px;padding:0}
+ #stage{order:-1;max-height:none;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:20px;isolation:isolate}
+ #stage::before,#stage::after{display:none}
+ /* Plaque de verre centrée derrière le titre : réagit aux réglages Verre */
+ #big{padding:26px 30px;border-radius:var(--r);max-width:min(92vw,560px);
+  background:radial-gradient(140% 90% at 0% 0%,rgba(255,255,255,calc(var(--shine) * .38)),transparent 55%),radial-gradient(120% 80% at 100% 100%,rgba(255,255,255,calc(var(--shine) * .16)),transparent 60%),linear-gradient(180deg,rgba(255,255,255,calc(var(--tint) + .07)),rgba(255,255,255,var(--tint)));
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat)) brightness(1.06);backdrop-filter:blur(var(--blur)) saturate(var(--sat)) brightness(1.06);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,calc(var(--shine) * .16)),inset 2px 2px 3px -2px rgba(255,255,255,var(--shine)),inset -2px -2px 3px -2px rgba(255,255,255,calc(var(--shine) * .6)),inset 0 0 22px rgba(255,255,255,calc(var(--shine) * .07)),0 1px 2px rgba(0,0,0,.18),0 12px 32px rgba(0,0,0,.28)}
+ #big::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,var(--shine)),rgba(255,255,255,0) 28%,rgba(255,255,255,0) 68%,rgba(255,255,255,calc(var(--shine) * .55)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+ body.refr #big{-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat)) brightness(1.06) url(#lg);backdrop-filter:blur(var(--blur)) saturate(var(--sat)) brightness(1.06) url(#lg)}
+ body.eco #big{-webkit-backdrop-filter:none;backdrop-filter:none}
+ body.eco #big::before{display:none}
+ #stage:has(#vid:not([hidden])) #big{display:none}
+ #big h1{font-size:clamp(26px,7vw,36px);text-shadow:0 2px 18px rgba(0,0,0,.65)}
+ #big p{opacity:.85;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+ #lyr .ly{font-size:15px;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+ #lyr .ly.cur{font-size:clamp(22px,6.4vw,32px);text-shadow:0 2px 18px rgba(0,0,0,.65)}
+ #pl{position:fixed;z-index:35;inset:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s;background:linear-gradient(180deg,rgba(18,21,29,.82),rgba(18,21,29,.9));-webkit-backdrop-filter:blur(28px) saturate(1.35);backdrop-filter:blur(28px) saturate(1.35);color:#f4f6fb}
+ #pl.open{transform:none;visibility:visible}
+ #pl::after{opacity:0}
+ #qclose{display:grid;width:44px;height:44px}
+ #bar{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:6px 10px;background:linear-gradient(180deg,rgba(255,255,255,calc(var(--tint) + .05)),rgba(255,255,255,var(--tint))),rgba(10,12,20,.34);border-color:rgba(255,255,255,calc(.1 + var(--shine) * .2));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat)) brightness(1.06);backdrop-filter:blur(var(--blur)) saturate(var(--sat)) brightness(1.06);box-shadow:inset 2px 2px 3px -2px rgba(255,255,255,var(--shine)),0 8px 24px rgba(0,0,0,.25)}
+ #now{display:none}
+ #vo #gear{display:none}
+ #ctl .ic,#vo .ic{width:48px;height:48px;background:none;border-color:transparent}
+ #ctl #pp{width:60px;height:60px;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.2)}
+ #ctl .ic.on{background:var(--accent)}
+}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas><div class="bg" id="b0"></div><div class="bg" id="b1"></div><div id="shade"></div>
 <div id="app">
+ <nav id="topbar"><button id="qbtn">File d’attente</button><span class="sp"></span><button id="libbtn">Parcourir</button><button class="ic" id="gear2" data-icon="sliders" aria-label="Réglages"></button></nav>
  <aside class="glass" id="pl">
-  <header>File d’attente<span class="row" style="margin:0"><button data-a="fa">Fichiers</button><button id="pickm">Dossier</button><button id="clr">Vider</button></span></header>
-  <div id="sorts"><span>Trier</span><button data-sort="rand">Mélanger</button><button data-sort="az">A → Z</button><button data-sort="za">Z → A</button><button data-sort="new">Récents d'abord</button><button data-sort="old">Anciens d'abord</button></div>
+  <header>File d’attente<span class="row" style="margin:0"><button data-a="fa">Fichiers</button><button id="pickm">Dossier</button><button id="clr">Vider</button><button class="ic" id="qclose" data-icon="close" aria-label="Fermer la file d’attente"></button></span></header>
+  <div id="sorts"><span>Trier la file</span><button data-sort="rand">Mélanger</button><button data-sort="az">A → Z</button><button data-sort="za">Z → A</button><button data-sort="new">Récents d'abord</button><button data-sort="old">Anciens d'abord</button></div>
   <div id="lib" hidden><span></span><button id="libgo">Actualiser</button><button id="libx">Oublier</button></div>
   <p id="imp" hidden aria-live="polite"></p>
   <div id="list"><ul id="vs"></ul></div>
  </aside>
  <main class="glass" id="stage"><canvas id="viz"></canvas><video id="vid" hidden playsinline></video>
-  <div id="big"><h1 id="ttl">Rien en lecture</h1><p id="sub">Ajoutez des fichiers ou glissez-les ici.</p></div></main>
+  <div id="big"><h1 id="ttl">Rien en lecture</h1><div id="lyr" hidden><div class="ly" id="lyp"></div><div class="ly cur" id="lyc"></div><div class="ly" id="lyn"></div></div><p id="sub">Ajoutez des fichiers ou glissez-les ici.</p></div></main>
  <footer class="glass" id="bar">
   <div id="now">—</div>
   <div id="ctl">
@@ -259,11 +386,11 @@ body.screensaver.has-photos #fx{opacity:0}
 <div id="stash" hidden>
  <div id="photos"><div class="lb"><span>Photos de fond</span><output id="pc">0</output></div>
   <div class="row"><button data-a="fp">Ajouter</button><button id="pickp">Dossier</button><button id="pclr">Vider</button><button id="prs">Relancer</button></div><div id="libp" hidden><span></span><button id="libpgo">Actualiser</button><button id="libpx">Oublier</button></div><ul id="phl"></ul></div>
- <div id="sysbox"><p class="hint">Luminosité automatique : après le premier délai, l’écran descend à 1 %. Si l’écran de veille est activé, après le second délai les textes et l’interface disparaissent et seul le diaporama reste, écran maintenu allumé. Un toucher réveille tout.</p><p id="prof" class="hint"></p><p id="notif" class="hint" hidden></p><div class="row"><button id="notifbtn" hidden>Réglages de notification</button></div>
+ <div id="sysbox"><p class="hint">Luminosité automatique : après le premier délai, l’écran descend au pourcentage choisi (1 % par défaut, réglable par exemple à 20 % ou 30 %). Si l’écran de veille est activé, après le second délai les textes et l’interface disparaissent et seul le diaporama reste, à la même luminosité, écran maintenu allumé. Un toucher réveille tout.</p><p id="prof" class="hint"></p><p id="notif" class="hint" hidden></p><div class="row"><button id="notifbtn" hidden>Réglages de notification</button></div>
 <details id="journal"><summary>Journal de diagnostic</summary><pre id="jtxt"></pre><div class="row"><button id="jtest">Tester la notification</button><button id="jcopy">Copier</button></div></details><div class="row"><button id="rst">Réinitialiser les réglages</button></div></div>
 </div>
 <div id="lb" class="glass" hidden role="dialog" aria-label="Bibliothèque">
- <header><button class="ic" id="lbback" data-icon="back" aria-label="Retour"></button><div id="lbt">Bibliothèque</div><button class="ic" id="lbsel" data-icon="check" aria-label="Sélectionner"></button><button class="ic" id="lbx" data-icon="close" aria-label="Fermer"></button></header>
+ <header><button class="ic" id="lbback" data-icon="back" aria-label="Retour"></button><div id="lbt">Bibliothèque</div><button id="lbsel" aria-label="Mode sélection">Sélectionner</button><button class="ic" id="lbx" data-icon="close" aria-label="Fermer"></button></header>
  <div id="lbtools"></div>
  <div id="lbsearch" hidden><input id="lbq" type="search" placeholder="Rechercher un titre" autocomplete="off"></div>
  <div id="lblist"></div>
@@ -342,8 +469,9 @@ const UI=[
  ['profile','Mode graphique','s',['auto|Auto','eco|Éco','perf|Perfs','beau|Beau'],0,0,'','auto'],
  ['veilOn','Luminosité personnalisée de l’écran','c',0,0,0,'',false],
  ['veil','Luminosité de l’écran','r',1,100,1,' %',40],
- ['autoveil','Luminosité automatique à 1 %','c',0,0,0,'',false],
- ['idleSec','Délai avant baisse à 1 %','r',5,600,5,' s',60],
+ ['autoveil','Luminosité automatique après un délai','c',0,0,0,'',false],
+ ['idleSec','Délai avant baisse de luminosité','r',5,600,5,' s',60],
+ ['idleBright','Luminosité après le délai (diaporama inclus)','r',1,100,1,' %',1],
  ['saverOn','Écran de veille diaporama ensuite','c',0,0,0,'',true],
  ['saverSec','Délai après la baisse avant écran de veille','r',5,600,5,' s',30]
 ];
@@ -416,7 +544,7 @@ P.oninput=e=>{
  if(k=='usephoto')photoUse();
  if(k=='sleep')setSleep();
  if(k=='libphotos'&&libState.music.ref)syncLib('music',false);
- if(k=='autoveil'||k=='idleSec'||k=='saverOn'||k=='saverSec')idleSettingsChanged(k);
+ if(k=='autoveil'||k=='idleSec'||k=='idleBright'||k=='saverOn'||k=='saverSec')idleSettingsChanged(k);
  if(k=='motion'||k=='eco')applyMotion();
 };
 P.onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;S[b.parentNode.id.slice(2)]=b.dataset.v;apply(true);applyMotion();fxSize()};
@@ -433,7 +561,7 @@ function apply(sv){
  const q=quality(),perf=q!='beau';S.eco=q=='eco';
  V('blur',(perf?Math.min(S.blur,14):S.blur)+'px');V('sat',(perf?Math.min(S.sat,130):S.sat)/100);   /* profil Performance : plafonds */
  V('tint',S.tint/100);V('tint2',Math.max(S.tint,14)/100);V('shine',S.shine/100);V('hue',S.hue);   /* tint2 : plancher du tiroir de réglages */
- const rw=PHONE.matches?(innerWidth>innerHeight?38:48):40;if(rw!=ROW){ROW=rw;renderQueue()}V('row',ROW+'px');
+ const rw=PHONE.matches?(innerWidth>innerHeight?42:52):44;if(rw!=ROW){ROW=rw;renderQueue()}V('row',ROW+'px');
  cl.toggle('q-beau',!perf);cl.toggle('q-perf',perf);fx.dirty=true;
  V('bgf',S.bgblur&&!S.eco?'blur('+S.bgblur+'px)':'none');V('fade',S.sfade+'s');
  V('kb',1+S.kb/100);V('kbdur',(S.slide+S.sfade+1)+'s');
@@ -516,6 +644,323 @@ const st={q:[],keys:new Set(),idx:-1,shown:-1,nxt:-1,cur:0,vid:false,fading:null
 const isVid=f=>f.type.startsWith('video')||/\.(mp4|m4v|mkv|webm|mov|avi)$/i.test(f.name);
 const nm=f=>f.name.replace(/\.[^.]+$/,'');
 const A=()=>st.vid?vid:(st.fading&&!st.fading.half?st.fading.from:decks[st.cur]).a;  /* média « dominant » */
+
+/* ===== 3b. Paroles synchronisées embarquées (LRC dans les métadonnées) =====
+   Aucun bouton : si le fichier contient des paroles synchronisées, elles remplacent
+   le titre dans la plaque et défilent toutes seules ; sinon, titre comme avant.
+   Lecture côté web par plages d'octets (Range natif Android/Tauri, slice pour les
+   fichiers locaux) : aucun plugin natif à modifier, PWA et Windows en profitent. */
+/* LYRICS-BEGIN (fonctions pures, testées par tools/test-lyrics.mjs) */
+const lyrU32be=(b,o)=>((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0;
+const lyrU32le=(b,o)=>(b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;
+const lyrAscii=(b,o,n)=>{let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(b[o+i]);return s};
+function lyrDecode(b,enc){ /* 0 latin1, 1 UTF-16 avec BOM, 2 UTF-16BE, 3 UTF-8 */
+ try{
+  if(enc==1||enc==2)return new TextDecoder(enc==2?'utf-16be':'utf-16').decode(b);
+  if(enc==3)return new TextDecoder('utf-8').decode(b);
+  return new TextDecoder('iso-8859-1').decode(b);
+ }catch(e){return ''}
+}
+function lyrText(b){ /* texte brut : BOM éventuel, sinon UTF-8 */
+ if(b.length>1&&((b[0]==0xFF&&b[1]==0xFE)||(b[0]==0xFE&&b[1]==0xFF)))return lyrDecode(b,1);
+ return lyrDecode(b[0]==0xEF&&b[1]==0xBB&&b[2]==0xBF?b.subarray(3):b,3);
+}
+const lyrClean=s=>String(s||'').replace(/\u0000/g,'').replace(/<\d{1,3}:\d{2}(?:[.:]\d{1,3})?>/g,'').trim();
+/* LRC : [mm:ss.xx], plusieurs timestamps par ligne, [offset:] appliqué.
+   Renvoie null si ce ne sont pas des paroles synchronisées (texte seul = titre gardé). */
+function parseLRC(text){
+ if(!text)return null;
+ let offset=0;const out=[];
+ for(const raw of String(text).replace(/\r\n?/g,'\n').split('\n')){
+  const om=raw.match(/^\s*\[offset:\s*([+-]?\d+)\s*\]/i);
+  if(om){offset=+om[1]/1000;continue}
+  const stamps=[...raw.matchAll(/\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g)];
+  if(!stamps.length)continue; /* [ti:], [ar:], texte sans timestamp : ignorés */
+  const txt=lyrClean(raw.replace(/\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g,''));
+  for(const m of stamps){
+   const frac=m[3]?+m[3]/Math.pow(10,m[3].length):0;
+   out.push({t:+m[1]*60+ +m[2]+frac,txt});
+  }
+ }
+ if(out.length<3)return null; /* « synchronisées » = au moins quelques lignes horodatées */
+ out.forEach(l=>l.t=Math.max(0,l.t+offset));
+ out.sort((a,b)=>a.t-b.t);
+ return out.filter((l,i)=>i==0||l.t!=out[i-1].t||l.txt!=out[i-1].txt);
+}
+function lyrPick(cands){ /* candidats {text} ou {lines} : premier réellement synchronisé */
+ for(const c of cands||[]){
+  const lines=c.lines&&c.lines.length>=3?c.lines:parseLRC(c.text);
+  if(lines)return lines;
+ }
+ return null;
+}
+function lyrVorbis(b,o,end){ /* commentaire Vorbis (FLAC/OGG/Opus) à l'offset o */
+ const cands=[];
+ if(o+8>end)return cands;
+ let p=o+4+lyrU32le(b,o); /* vendeur */
+ if(p+4>end)return cands;
+ const n=lyrU32le(b,p);p+=4;
+ for(let i=0;i<n&&p+4<=end;i++){
+  const len=lyrU32le(b,p);p+=4;
+  if(len>end-p)break;
+  const s=lyrText(b.subarray(p,p+len)),eq=s.indexOf('=');
+  if(eq>0&&/^(syncedlyrics|lyrics|unsyncedlyrics)$/i.test(s.slice(0,eq).trim()))
+   cands.push({text:s.slice(eq+1),k:s.slice(0,eq).trim().toUpperCase()});
+  p+=len;
+ }
+ cands.sort((a,b2)=>(a.k=='SYNCEDLYRICS'?0:1)-(b2.k=='SYNCEDLYRICS'?0:1));
+ return cands;
+}
+function lyrId3Text(b,o,end){ /* USLT/ULT : encodage + langue + description + texte */
+ if(o>=end)return null;
+ const enc=b[o];let p=o+4; /* + langue (3) */
+ const step=(enc==1||enc==2)?2:1;
+ while(p+step<=end&&!(b[p]==0&&(step==1||b[p+1]==0)))p+=step;
+ p+=step;
+ return p<=end?lyrDecode(b.subarray(p,end),enc):null;
+}
+function lyrSylt(b,o,end){ /* SYLT : texte + timestamp ms, enchaînés */
+ if(o+6>end)return null;
+ const enc=b[o];let p=o+6; /* encodage + langue (3) + format + type */
+ const step=(enc==1||enc==2)?2:1;
+ while(p+step<=end&&!(b[p]==0&&(step==1||b[p+1]==0)))p+=step;
+ p+=step;
+ const lines=[];
+ while(p<end){
+  const start=p;
+  while(p+step<=end&&!(b[p]==0&&(step==1||b[p+1]==0)))p+=step;
+  const txt=lyrClean(lyrDecode(b.subarray(start,p),enc));
+  p+=step;
+  if(p+4>end)break;
+  lines.push({t:lyrU32be(b,p)/1000,txt});p+=4;
+ }
+ lines.sort((a,b2)=>a.t-b2.t);
+ return lines.length>=3?lines:null;
+}
+function lyrId3(b,o){ /* ID3v2.2/2.3/2.4 à l'offset o -> {cands} ou {need} */
+ const size=((b[o+6]&127)<<21)|((b[o+7]&127)<<14)|((b[o+8]&127)<<7)|(b[o+9]&127);
+ const end=o+10+size;
+ if(end>b.length)return{need:end};
+ let tag=b.subarray(o+10,end);
+ if(b[o+5]&0x80){ /* désynchronisation globale : FF 00 -> FF */
+  const out=[];for(let i=0;i<tag.length;i++){out.push(tag[i]);if(tag[i]==0xFF&&tag[i+1]==0)i++}
+  tag=Uint8Array.from(out);
+ }
+ const ver=b[o+3],cands=[];let p=0;
+ if(ver>=3&&(b[o+5]&0x40)){ /* en-tête étendu */
+  p=ver==4?((tag[0]&127)<<21)|((tag[1]&127)<<14)|((tag[2]&127)<<7)|(tag[3]&127):6+lyrU32be(tag,0);
+ }
+ while(p<tag.length){
+  let id,len,hdr;
+  if(ver==2){id=lyrAscii(tag,p,3);len=(tag[p+3]<<16)|(tag[p+4]<<8)|tag[p+5];hdr=6}
+  else{
+   id=lyrAscii(tag,p,4);hdr=10;
+   len=ver==4?((tag[p+4]&127)<<21)|((tag[p+5]&127)<<14)|((tag[p+6]&127)<<7)|(tag[p+7]&127):lyrU32be(tag,p+4);
+  }
+  if(!/^[A-Z0-9]+$/.test(id)||len<0||p+hdr+len>tag.length)break;
+  const fo=p+hdr,fe=fo+len;
+  if(id=='USLT'||id=='ULT'){const t=lyrId3Text(tag,fo,fe);if(t)cands.push({text:t})}
+  else if(id=='SYLT'||id=='SLT'){const l=lyrSylt(tag,fo,fe);if(l)cands.push({lines:l})}
+  else if(id=='TXXX'||id=='TXX'){ /* description SYNCEDLYRICS/LYRICS (Automatag et consorts) */
+   const enc=tag[fo],step=(enc==1||enc==2)?2:1;let q=fo+1;
+   while(q+step<=fe&&!(tag[q]==0&&(step==1||tag[q+1]==0)))q+=step;
+   const desc=lyrDecode(tag.subarray(fo+1,q),enc).trim();
+   if(/^(syncedlyrics|lyrics)$/i.test(desc))cands.push({text:lyrDecode(tag.subarray(q+step,fe),enc)});
+  }
+  p=fe;
+ }
+ cands.sort((a,b2)=>(a.lines?1:0)-(b2.lines?1:0)); /* USLT horodaté d'abord, SYLT en secours */
+ return{cands};
+}
+function lyrFlac(b,o){ /* blocs de métadonnées FLAC, commentaire Vorbis = type 4 */
+ let p=o+4;const cands=[];
+ while(p+4<=b.length){
+  const last=b[p]&0x80,type=b[p]&0x7F,len=(b[p+1]<<16)|(b[p+2]<<8)|b[p+3];
+  if(p+4+len>b.length)return type==4?{need:p+4+len}:{cands};
+  if(type==4)cands.push(...lyrVorbis(b,p+4,p+4+len));
+  p+=4+len;
+  if(last)break;
+ }
+ return{cands};
+}
+function lyrOgg(b){ /* réassemble les paquets OGG (Vorbis/Opus) du début du fichier */
+ const packets=[];let p=0,cur=[],serial=null;
+ while(p+27<=b.length&&lyrAscii(b,p,4)=='OggS'){
+  const nseg=b[p+26],hdr=27+nseg;
+  if(p+hdr>b.length)break;
+  const ser=lyrU32le(b,p+14);
+  if(serial==null)serial=ser;
+  let q=p+hdr,done=false;
+  for(let i=0;i<nseg;i++){
+   const len=b[p+27+i];
+   if(q+len>b.length){done=true;break}
+   if(ser==serial)cur.push(b.subarray(q,q+len));
+   q+=len;
+   if(len<255&&ser==serial){
+    const tot=cur.reduce((a,c)=>a+c.length,0),pk=new Uint8Array(tot);let w=0;
+    cur.forEach(c=>{pk.set(c,w);w+=c.length});
+    packets.push(pk);cur=[];
+    if(packets.length>=2)done=true;
+   }
+  }
+  p=q;
+  if(done||packets.length>=2)break;
+ }
+ for(const pk of packets){
+  if(pk.length>8&&lyrAscii(pk,0,8)=='OpusTags')return{cands:lyrVorbis(pk,8,pk.length)};
+  if(pk.length>7&&pk[0]==3&&lyrAscii(pk,1,6)=='vorbis')return{cands:lyrVorbis(pk,7,pk.length)};
+ }
+ return packets.length>=2?{cands:[]}:{need:Math.min(b.length*4,16*1024*1024)};
+}
+function lyrMp4(b){ /* atomes MP4/M4A : moov > udta > meta > ilst > ©lyr (ou ---- SYNCEDLYRICS) */
+ const cands=[];let sawMoov=false;
+ const walk=(start,end,depth)=>{
+  let p=start;
+  while(p+8<=end&&depth<8){
+   let len=lyrU32be(b,p);const type=lyrAscii(b,p+4,4);let hdr=8;
+   if(len==1){len=lyrU32be(b,p+8)*4294967296+lyrU32be(b,p+12);hdr=16}
+   else if(len==0)len=end-p;
+   if(len<hdr||p+len>end)return false; /* tronqué : il manque des octets */
+   const body=p+hdr,bodyEnd=p+len;
+   if(type=='moov')sawMoov=true;
+   if(type=='moov'||type=='udta'||type=='ilst')walk(body,bodyEnd,depth+1);
+   else if(type=='meta')walk(body+4,bodyEnd,depth+1); /* version/flags */
+   else if(type=='\xA9lyr'||type=='----'){
+    let name=type=='\xA9lyr'?'LYRICS':'',q=body;
+    while(q+8<=bodyEnd){
+     const l2=lyrU32be(b,q),t2=lyrAscii(b,q+4,4);
+     if(l2<8||q+l2>bodyEnd)break;
+     if(t2=='name')name=lyrText(b.subarray(q+12,q+l2)).trim().toUpperCase();
+     else if(t2=='data'&&(name=='LYRICS'||name=='SYNCEDLYRICS')){
+      const fmt=lyrU32be(b,q+8); /* 1 = UTF-8, 2 = UTF-16 */
+      cands.push({text:lyrDecode(b.subarray(q+16,q+l2),fmt==2?1:3)});
+     }
+     q+=l2;
+    }
+   }
+   p+=len;
+  }
+  return true;
+ };
+ if(walk(0,b.length,0)&&sawMoov)return{cands};
+ /* moov peut être en fin de fichier, ou le buffer est une queue : chercher l'atome */
+ for(let i=4;i+4<=b.length;i++){
+  if(lyrAscii(b,i,4)=='moov'){
+   const len=lyrU32be(b,i-4);
+   if(len>=8&&i-4+len<=b.length){walk(i-4,i-4+len,0);return{cands}}
+   return{tail:true};
+  }
+ }
+ return{tail:true};
+}
+function lyrWav(b){ /* RIFF/WAVE : chunk id3/ID3 contenant un tag ID3 */
+ let p=12;
+ while(p+8<=b.length){
+  const id=lyrAscii(b,p,4),len=lyrU32le(b,p+4);
+  if(/^id3 $/i.test(id)){
+   if(p+8+len>b.length)return{need:p+8+len};
+   if(lyrAscii(b,p+8,3)=='ID3')return lyrId3(b,p+8);
+  }
+  if(len<0||p+8+len>b.length)break;
+  p+=8+len+(len&1);
+ }
+ return{cands:[]};
+}
+/* Point d'entrée pur : buffer du début (ou de la queue si tail) du fichier.
+   -> {lines} | {need:octets} | {tail:true} | null */
+function extractLyrics(b,tail){
+ if(!b||b.length<12)return null;
+ let r=null;
+ if(lyrAscii(b,0,3)=='ID3')r=lyrId3(b,0);
+ else if(lyrAscii(b,0,4)=='fLaC')r=lyrFlac(b,0);
+ else if(lyrAscii(b,0,4)=='OggS')r=lyrOgg(b);
+ else if(lyrAscii(b,0,4)=='RIFF'&&lyrAscii(b,8,4)=='WAVE')r=lyrWav(b);
+ else if(lyrAscii(b,4,4)=='ftyp'||tail)r=lyrMp4(b);
+ if(!r)return null;
+ if(r.need||r.tail)return tail?null:r;
+ const lines=lyrPick(r.cands);
+ if(lines)return{lines};
+ /* FLAC avec tag ID3 devant (rare) : réessayer après le tag */
+ if(lyrAscii(b,0,3)=='ID3'){
+  const size=10+(((b[6]&127)<<21)|((b[7]&127)<<14)|((b[8]&127)<<7)|(b[9]&127));
+  if(lyrAscii(b,size,4)=='fLaC'){
+   const r2=lyrFlac(b,size);
+   if(r2.need)return r2;
+   const l2=lyrPick(r2.cands);
+   if(l2)return{lines:l2};
+  }
+ }
+ return null;
+}
+/* LYRICS-END */
+const lyrCache=new WeakMap();
+async function lyrRead(f,start,end){ /* [start,end) ; end=null : suffixe depuis la fin */
+ if(f.src){
+  const range=end==null?'bytes=-'+start:'bytes='+start+'-'+(end-1);
+  const r=await fetch(f.src,{headers:{Range:range}});
+  if(!r.ok&&r.status!=206)throw new Error('lecture '+r.status);
+  return new Uint8Array(await r.arrayBuffer());
+ }
+ const size=f.size||0;
+ const a=end==null?Math.max(0,size-start):start,b2=end==null?size:end;
+ return new Uint8Array(await f.slice(a,b2).arrayBuffer());
+}
+async function lyrFetch(f){
+ let buf=await lyrRead(f,0,512*1024);
+ let r=extractLyrics(buf,false);
+ if(r&&r.need&&r.need>buf.length&&r.need<=16*1024*1024){
+  buf=await lyrRead(f,0,r.need);
+  r=extractLyrics(buf,false);
+ }
+ if(r&&r.tail){ /* MP4 : moov en fin de fichier */
+  const tailBuf=await lyrRead(f,4*1024*1024,null);
+  r=extractLyrics(tailBuf,true);
+ }
+ return r&&r.lines?r.lines:null;
+}
+function lyrGet(f){
+ if(!lyrCache.has(f))lyrCache.set(f,lyrFetch(f).catch(()=>null));
+ return lyrCache.get(f);
+}
+const lyr={lines:null,idx:-2,for:-1,tm:0};
+function lyrShow(on){
+ document.body.classList.toggle('lyrics',on);
+ $('#lyr').hidden=!on;
+ if(!on){lyr.lines=null;lyr.idx=-2;clearTimeout(lyr.tm)}
+}
+function lyrSync(){
+ if(!lyr.lines)return;
+ const a=A(),t=a.currentTime||0;
+ let lo=0,hi=lyr.lines.length-1,idx=-1;
+ while(lo<=hi){const m=(lo+hi)>>1;if(lyr.lines[m].t<=t){idx=m;lo=m+1}else hi=m-1}
+ if(idx!=lyr.idx){
+  lyr.idx=idx;
+  const txt=i=>i>=0&&i<lyr.lines.length?lyr.lines[i].txt:'';
+  $('#lyp').textContent=txt(idx-1);
+  const cur=$('#lyc');cur.textContent=txt(idx);
+  cur.classList.remove('pop');void cur.offsetWidth;cur.classList.add('pop');
+  $('#lyn').textContent=txt(idx+1);
+ }
+ clearTimeout(lyr.tm);
+ const next=lyr.lines[idx+1];
+ if(next&&!a.paused&&!document.hidden){ /* réveil pile à la ligne suivante, zéro frame inutile */
+  const rate=a.playbackRate||1;
+  lyr.tm=setTimeout(lyrSync,Math.max(30,(next.t-t)/rate*1000+15));
+ }
+}
+function loadLyrics(i){
+ const f=st.q[i];
+ lyr.for=i;lyrShow(false);
+ if(!f||isVid(f))return;
+ lyrGet(f).then(lines=>{
+  if(lyr.for!=i||st.shown!=i)return; /* piste déjà changée */
+  if(lines){lyr.lines=lines;lyr.idx=-2;lyrShow(true);lyrSync()}
+ }).catch(()=>{});
+ const nx=st.q[st.nxt];
+ if(nx&&!isVid(nx))lyrGet(nx); /* précharge discrète de la suivante */
+}
+[...decks.map(d=>d.a),vid].forEach(m=>['play','pause','seeked','ratechange'].forEach(t=>m.addEventListener(t,lyrSync)));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)lyrSync()});
 const C={lin:p=>p,eq:p=>Math.sin(p*Math.PI/2),soft:p=>p*p*(3-2*p)};
 
 function ramp(g,rev,dur){
@@ -599,9 +1044,10 @@ function tick(){
  const a=A(),d=a.duration||0;
  $('#seek').value=d?a.currentTime/d*1000:0;pct($('#seek'));
  $('#tm').textContent=fmt(a.currentTime)+' / '+fmt(d);
+ lyrSync(); /* filet de sécurité, ne touche le DOM qu'au changement de ligne */
 }
 /* Liste « fenêtrée » : seules les lignes visibles existent dans le DOM (hauteur fixe ROW) */
-let ROW=40;
+let ROW=44;
 function renderQueue(){
  const box=$('#list'),vs=$('#vs'),n=st.q.length;
  if(!n){vs.style.height='auto';vs.innerHTML='<p class="hint">La liste est vide.</p>';return}
@@ -625,7 +1071,7 @@ function showTrack(i){
  $('#sub').textContent=(i+1)+' sur '+st.q.length;
  vid.hidden=!st.vid;$('#big').hidden=st.vid;
  document.title=nm(f)+' · Glass Player';
- reveal(i);
+ reveal(i);loadLyrics(i);
  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:nm(f)});
  mcPush();
 }
@@ -641,6 +1087,7 @@ function clearQueue(){
  st.idx=st.shown=st.nxt=-1;st.vid=false;st.armed=true;st.resume=null;
  try{mcArtSent=null;if(MC)MC.stop().catch(()=>{})}catch(e){}
  if('mediaSession' in navigator){navigator.mediaSession.playbackState='none';navigator.mediaSession.metadata=null}
+ lyr.for=-1;lyrShow(false);
  vid.hidden=true;$('#big').hidden=false;
  $('#ttl').textContent='Rien en lecture';$('#sub').textContent='Ajoutez des fichiers ou glissez-les ici.';
  $('#now').textContent='—';document.title='Glass Player';
@@ -720,7 +1167,11 @@ $('#fa').onchange=$('#fd').onchange=e=>{ingest(e.target.files,'media');e.target.
 $('#fp').onchange=$('#fpd').onchange=e=>{ingest(e.target.files,'img');e.target.value=''};
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();ingest(e.dataTransfer.files)});
-$('#list').onclick=e=>{const i=e.target.dataset.i;i!=null&&play(+i,true)};
+$('#list').onclick=e=>{const i=e.target.dataset.i;if(i!=null){play(+i,true);$('#pl').classList.remove('open')}};
+$('#qbtn').onclick=()=>{$('#pl').classList.add('open');renderQueue()};
+$('#qclose').onclick=()=>$('#pl').classList.remove('open');
+$('#libbtn').onclick=()=>$('#pickm').click();
+$('#gear2').onclick=()=>$('#gear').click();
 $('#phl').onclick=e=>{const r=e.target.dataset.r;r!=null&&removePhoto(+r)};
 $('#pclr').onclick=clearPhotos;
 $('#prs').onclick=()=>{bg.pi=0;slideshow();restartTimer()};
@@ -759,12 +1210,16 @@ function viz(){
  }
 }
 
-/* ===== 7b. Fonds animés (canvas 2D basse résolution, figés en mode éco) ===== */
+/* ===== 7b. Fonds animés (canvas 2D qualité maximale 2K, indépendante du preset graphique ; figés en mode éco) ===== */
 const fxc=$('#fx'),fg=fxc.getContext('2d'),fx={last:0,dirty:true,W:320,H:200,bub:[]};
 function fxSize(){
- const q=quality(),sc=q=='beau'?.75:q=='perf'?.45:.35;
- fx.W=fxc.width=Math.max(160,innerWidth*sc|0);fx.H=fxc.height=Math.max(120,innerHeight*sc|0);
- fx.bub=Array.from({length:quality()=='beau'?18:9},()=>({x:Math.random(),y:Math.random()*1.3,r:.05+Math.random()*.1,vy:-(.012+Math.random()*.02),p:Math.random()*6,c:Math.random()*80-40}));
+ /* Fond animé toujours en qualité maximale, quel que soit le preset (Auto/Éco/Perfs/Beau) :
+    résolution native de l'écran (innerWidth/Height × devicePixelRatio), côté long plafonné à 2560 px (2K).
+    Le preset ne contrôle que le verre, les reflets, la réfraction et les animations d'interface. */
+ const d=devicePixelRatio||1;let W=innerWidth*d,H=innerHeight*d;
+ const long=Math.max(W,H);if(long>2560){W*=2560/long;H*=2560/long}
+ fx.W=fxc.width=Math.max(160,Math.round(W));fx.H=fxc.height=Math.max(120,Math.round(H));
+ fx.bub=Array.from({length:18},()=>({x:Math.random(),y:Math.random()*1.3,r:.05+Math.random()*.1,vy:-(.012+Math.random()*.02),p:Math.random()*6,c:Math.random()*80-40}));
  fx.dirty=true;
 }
 function orbs(t,n,al){                           /* halos doux qui respirent et se fondent */
@@ -794,7 +1249,7 @@ function bubbles(t,dt){                          /* bulles de verre : corps tran
  }
 }
 function aurora(t){                              /* rideaux lumineux ondulants */
- const W=fx.W,H=fx.H,bands=quality()=='beau'?5:3;fg.globalCompositeOperation='lighter';
+ const W=fx.W,H=fx.H,bands=5;fg.globalCompositeOperation='lighter';
  for(let k=0;k<bands;k++){
   const c=S.hue+k*42,base=H*(.28+k*.1),amp=H*(.08+.03*k);
   fg.beginPath();fg.moveTo(0,H);
@@ -809,7 +1264,7 @@ function fxDraw(t,dt){
  const W=fx.W,H=fx.H;fg.globalCompositeOperation='source-over';
  const bs=fg.createLinearGradient(0,0,W,H);bs.addColorStop(0,`hsl(${S.hue+230} 45% 9%)`);bs.addColorStop(1,`hsl(${S.hue+300} 45% 7%)`);
  fg.fillStyle=bs;fg.fillRect(0,0,W,H);
- if(S.anim=='orbs')orbs(t,quality()=='beau'?8:5,1);
+ if(S.anim=='orbs')orbs(t,8,1);
  else if(S.anim=='glass'){orbs(t,4,.55);bubbles(t,dt)}
  else if(S.anim=='aurora')aurora(t);
  else orbs(0,3,.7);
@@ -818,7 +1273,7 @@ function fxLoop(now){
  requestAnimationFrame(fxLoop);
  if(document.hidden||(bg.list.length&&S.usephoto))return;      /* photo affichée : dernière image figée */
  const still=S.eco||S.anim=='off';                              /* éco ou « Fixe » : une seule image */
- if(still){if(!fx.dirty)return}else if(now-fx.last<(quality()=='beau'?14:31))return;
+ if(still){if(!fx.dirty)return}else if(now-fx.last<14)return;   /* ~60 img/s quel que soit le preset */
  const dt=Math.min(now-fx.last,100)/1000;fx.last=now;
  fxDraw(still?3000:now,dt);fx.dirty=false;
 }
@@ -885,8 +1340,10 @@ lbox.addEventListener('scroll',()=>{if(!sm.run)sm.t=sm.c=lbox.scrollTop},{passiv
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
 
 /* ===== 7g. Luminosité automatique en deux étapes + écran de veille diaporama =====
-   Étape 1 : après idleSec sans interaction, luminosité native Android à 1 %.
-   Étape 2 : après saverSec supplémentaires, interface masquée, diaporama seul,
+   Étape 1 : après idleSec sans interaction, luminosité native Android au
+   pourcentage idleBright choisi (1 % par défaut, réglable de 1 à 100 %).
+   Étape 2 : après saverSec supplémentaires, interface masquée, diaporama seul
+   à la même luminosité idleBright,
    écran maintenu allumé. Le premier toucher/clavier réveille sans actionner l'UI. */
 let lastBr=null,lastBrMs=0;
 function syncKeepScreenOn(){
@@ -900,7 +1357,7 @@ function syncKeepScreenOn(){
 }
 function setBright(ms){
  const auto=idle.stage>0,on=S.veilOn||auto;
- const lvl=auto?.01:Math.max(.01,S.veil/100);       /* automatique = toujours 1 %, manuel = curseur veil */
+ const lvl=auto?Math.max(.01,Math.min(1,(S.idleBright||1)/100)):Math.max(.01,S.veil/100);   /* automatique = pourcentage idleBright choisi, conservé pendant le diaporama ; manuel = curseur veil */
  if(BR){
   const v=on?lvl:-1,dur=ms==null?(auto?1200:350):ms;
   if(v!==lastBr||dur!==lastBrMs){const pv=v,pd=dur;BR.setBrightness({value:v,durationMs:dur}).then(()=>{lastBr=pv;lastBrMs=pd}).catch(()=>{lastBr=null;lastBrMs=0})}
@@ -1140,7 +1597,18 @@ const ent2rec=e=>({p:e.path,n:e.name,s:e.size||0,m:e.mod||0,c:e.ct||0,d:dirOf(e.
 const ref2rec=f=>f._path?{p:f._path,n:f.name,s:f.size,m:f.lastModified,c:f._ct||0,d:dirOf(f._rel)}:null;
 const rec2ref=r=>mkRef('lib',{name:r.n,size:r.s,mod:r.m,ct:r.c||0,rel:(r.d?r.d+'/':'')+r.n,path:r.p},pathSrc(r.p,r.n));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const LB={open:false,closing:false,tab:'browse',sub:null,dir:null,granted:true,roots:[],short:[],folders:{music:[],pics:[]},tracks:[],playlists:[],sel:new Set(),selMode:false,q:'',recs:[],gen:0};
+const LB={open:false,closing:false,tab:'browse',sub:null,dir:null,granted:true,roots:[],short:[],folders:{music:[],pics:[]},tracks:[],playlists:[],sel:new Set(),selMode:false,q:'',bq:'',bsort:(()=>{try{const v=localStorage.getItem('gp-bsort');return['az','za','new','old'].includes(v)?v:'az'}catch(e){return'az'}})(),recs:[],visFiles:[],gen:0};
+const normTxt=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const matchQ=(name,q)=>{const n=normTxt(name);return normTxt(q).split(/\s+/).filter(Boolean).every(w=>n.includes(w))};
+const fileDate=f=>f.ct||f.mod||0;   /* date d'ajout (création) sinon modification */
+function sortBrowseFiles(files){
+ const a=(files||[]).slice(),byName=(x,y)=>coll.compare(x.name,y.name);
+ if(LB.bsort=='za')a.sort((x,y)=>byName(y,x));
+ else if(LB.bsort=='new')a.sort((x,y)=>fileDate(y)-fileDate(x)||byName(x,y));
+ else if(LB.bsort=='old')a.sort((x,y)=>fileDate(x)-fileDate(y)||byName(x,y));
+ else a.sort(byName);
+ return a;
+}
 
 /* --- mémoire durable : IndexedDB + copie native (SharedPreferences) --- */
 const saveFolders=()=>{KV.set('folders',LB.folders);NP.set('folders',JSON.stringify(LB.folders))};
@@ -1185,7 +1653,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 /* --- liste virtuelle : seules les lignes visibles existent (747 titres sans lag) --- */
-const H=56;
+const H=64;   /* hauteur de ligne explorateur : zone d'appui confortable */
 class VList{
  constructor(box,h,render){this.box=box;this.h=h;this.render=render;this.items=[];this.inner=document.createElement('div');this.inner.style.position='relative';box.appendChild(this.inner);box.addEventListener('scroll',()=>this.sched(),{passive:true})}
  set(items){this.items=items;this.inner.style.height=items.length*this.h+'px';this.draw()}
@@ -1214,9 +1682,12 @@ function rowHtml(it,i){
 
 /* --- construction de chaque vue --- */
 function lbBuild(){
- const it=[];LB.recs=[];let title='Bibliothèque',tools='';
+ const it=[];LB.recs=[];LB.visFiles=[];let title='Bibliothèque',tools='';
  document.querySelectorAll('#lbtabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==LB.tab));
- $('#lbsearch').hidden=LB.tab!='tracks';
+ const inDir=LB.tab=='browse'&&LB.sub!=null&&!!LB.dir;
+ $('#lbsearch').hidden=!(LB.tab=='tracks'||inDir);
+ const qIn=$('#lbq');qIn.placeholder=inDir?'Rechercher dans ce dossier':'Rechercher un titre';
+ if(document.activeElement!==qIn)qIn.value=inDir?LB.bq:LB.q;
  if(LB.tab=='browse'){
   if(LB.sub==null||!LB.dir){
    title='Parcourir';
@@ -1228,14 +1699,18 @@ function lbBuild(){
   }else{
    const d=LB.dir;title=exBase(d.path);
    const inLib=LB.folders.music.some(f=>f.path==d.path),inPics=LB.folders.pics.some(f=>f.path==d.path);
-   tools=`<button data-act="playdir">Tout lire</button><button data-act="libdir">${inLib?'★ Dans la bibliothèque':'☆ Ajouter à la bibliothèque'}</button><button data-act="picdir">${inPics?'★ Dossier photos':'Photos de fond'}</button>`;
-   const media=d.files.filter(f=>fmtOf(f)!='img').map(ent2rec);LB.recs=media;
-   it.push(...d.dirs.map(x=>({t:'dir',name:x.name,path:x.path})));
-   d.files.forEach(f=>{const k=fmtOf(f);it.push(k=='img'?{t:'img',e:f}:{t:'file',rec:ent2rec(f),k,mi:media.findIndex(m=>m.p==f.path)})});
-   if(!it.length)it.push({t:'h',label:'Aucun dossier ni fichier multimédia ici'});
+   const sb=(m,l)=>`<button data-sort="${m}" class="${LB.bsort==m?'on':''}" aria-pressed="${LB.bsort==m}">${l}</button>`;
+   tools=`<button data-act="playdir">Tout lire</button><button data-act="libdir">${inLib?'★ Bibliothèque':'☆ Bibliothèque'}</button><button data-act="picdir">${inPics?'★ Dossier photos':'Photos de fond'}</button><span class="lbsortlbl">Trier les fichiers</span>${sb('az','A → Z')}${sb('za','Z → A')}${sb('new','Récents d’abord')}${sb('old','Anciens d’abord')}`;
+   const q=LB.bq.trim(),dirs=q?d.dirs.filter(x=>matchQ(x.name,q)):d.dirs;
+   const files=sortBrowseFiles(q?d.files.filter(f=>matchQ(f.name,q)):d.files);
+   LB.visFiles=files;
+   const media=files.filter(f=>fmtOf(f)!='img').map(ent2rec);LB.recs=media;
+   it.push(...dirs.map(x=>({t:'dir',name:x.name,path:x.path})));
+   files.forEach(f=>{const k=fmtOf(f);it.push(k=='img'?{t:'img',e:f}:{t:'file',rec:ent2rec(f),k,mi:media.findIndex(m=>m.p==f.path)})});
+   if(!it.length)it.push({t:'h',label:q?'Aucun fichier ne correspond à la recherche':'Aucun dossier ni fichier multimédia ici'});
   }
  }else if(LB.tab=='tracks'){
-  const q=LB.q.trim().toLowerCase(),list=q?LB.tracks.filter(r=>(r.n+' '+r.p).toLowerCase().includes(q)):LB.tracks;
+  const q=LB.q.trim(),list=q?LB.tracks.filter(r=>matchQ(r.n+' '+r.p,q)):LB.tracks;
   LB.recs=list;title='Titres ('+list.length+')';
   if(LB.tracks.length)tools='<button data-act="playall">Tout lire</button><button data-act="shuffleall">Aléatoire</button>';
   else it.push({t:'h',label:'Aucun titre : dans Parcourir, ajoute un dossier à la bibliothèque'});
@@ -1258,7 +1733,7 @@ function lbRender(keep){
  let b;try{b=lbBuild()}catch(e){logErr('vue : '+e);return}
  $('#lbt').textContent=b.title;$('#lbtools').innerHTML=b.tools;
  LV.set(b.it);if(!keep)$('#lblist').scrollTop=0;
- $('#lbsel').hidden=!LB.recs.length&&!(LB.dir&&LB.dir.files.length);lbSelBar();
+ $('#lbsel').hidden=!LB.recs.length&&!(LB.dir&&LB.dir.files.length);$('#lbsel').textContent=LB.selMode?'Annuler':'Sélectionner';lbSelBar();
 }
 function lbSelBar(){
  const bar=$('#lbselbar');
@@ -1266,7 +1741,7 @@ function lbSelBar(){
  bar.hidden=false;
  bar.innerHTML=`<b>${LB.sel.size} sélectionné(s)</b><button data-sa="all">Tout sélectionner</button><button data-sa="none">Tout désélectionner</button><button data-sa="play">Lire</button><button data-sa="add">File</button><button data-sa="next">Ensuite</button><button data-sa="pl">Playlist…</button><button data-sa="bg">Fond d'écran</button><button data-sa="off">Annuler</button>`;
 }
-const recsOfSel=()=>{const m=new Map(LB.recs.map(r=>[r.p,r]));return[...LB.sel].map(p=>m.get(p)).filter(Boolean)};
+const recsOfSel=()=>LB.recs.filter(r=>LB.sel.has(r.p));   /* ordre affiché (tri + recherche), pas ordre de cochage */
 function exitSel(){LB.selMode=false;LB.sel.clear();lbRender(true)}
 
 /* --- ouverture / navigation / bouton Retour d'Android --- */
@@ -1298,7 +1773,7 @@ async function lbOpenDir(path){
  try{
   const r=await ST.list({path}),srt=a=>(a||[]).slice().sort((x,y)=>coll.compare(x.name,y.name));
   LB.granted=true;LB.dir={path:r.path,parent:r.parent||null,dirs:srt(r.dirs),files:srt(r.files)};
-  LB.sub=path;LB.selMode=false;LB.sel.clear();lbRender();
+  LB.sub=path;LB.selMode=false;LB.sel.clear();LB.bq='';lbRender();
  }catch(e){
   const m=String(e&&e.message||e);if(m.includes('permission'))LB.granted=false;
   logErr('dossier '+path+' : '+m);toast(m.includes('permission')?'Accès aux fichiers non autorisé':'Dossier illisible');
@@ -1399,7 +1874,7 @@ lbl.addEventListener('click',e=>{
  if(row.dataset.act){lbAct(row.dataset.act,it);return}
  if(row.dataset.go!=null){lbOpenDir(row.dataset.go);return}
  if(row.dataset.pl!=null){LB.sub=row.dataset.pl;lbRender();return}
- if(row.dataset.img!=null){addPhotos(LB.dir.files.filter(f=>fmtOf(f)=='img').map(f=>mkRef('pic',f,fileSrc(f))));if(LB.dir&&!LB.folders.pics.some(f=>f.path==LB.dir.path)){LB.folders.pics.push({path:LB.dir.path,name:exBase(LB.dir.path)});saveFolders()}toast('Images ajoutées au fond');return}
+ if(row.dataset.img!=null){addPhotos(LB.visFiles.filter(f=>fmtOf(f)=='img').map(f=>mkRef('pic',f,fileSrc(f))));if(LB.dir&&!LB.folders.pics.some(f=>f.path==LB.dir.path)){LB.folders.pics.push({path:LB.dir.path,name:exBase(LB.dir.path)});saveFolders()}toast('Images ajoutées au fond');return}
  if(it.t=='file')actPlay(LB.recs,it.mi);
  else if(it.t=='track'||it.t=='plt')actPlay(LB.recs,it.i);
 });
@@ -1411,13 +1886,15 @@ lbl.addEventListener('pointerdown',e=>{      /* appui long = mode sélection, co
 });
 lbl.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-lpX,e.clientY-lpY)>10)clearTimeout(lpT)},{passive:true});
 ['pointerup','pointercancel','scroll'].forEach(t=>lbl.addEventListener(t,()=>clearTimeout(lpT),{passive:true}));
-$('#lbtools').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lbAct(b.dataset.act)});
+$('#lbtools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sort){LB.bsort=b.dataset.sort;try{localStorage.setItem('gp-bsort',LB.bsort)}catch(err){}lbRender(true);return}
+ lbAct(b.dataset.act)});
 $('#lbselbar').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const R=recsOfSel();
  switch(b.dataset.sa){
-  case 'all':LB.recs.forEach(r=>LB.sel.add(r.p));if(LB.dir)LB.dir.files.forEach(f=>LB.sel.add(f.path));lbRender(true);break;
+  case 'all':LB.recs.forEach(r=>LB.sel.add(r.p));LB.visFiles.forEach(f=>LB.sel.add(f.path));lbRender(true);break;
   case 'none':LB.sel.clear();lbRender(true);break;
-  case 'bg':{const imgs=LB.dir?LB.dir.files.filter(f=>fmtOf(f)=='img'&&LB.sel.has(f.path)):[];if(imgs.length){addPhotos(imgs.map(f=>mkRef('pic',f,fileSrc(f))));if(!LB.folders.pics.some(f=>f.path==LB.dir.path)){LB.folders.pics.push({path:LB.dir.path,name:exBase(LB.dir.path)});saveFolders()}toast(imgs.length+' image(s) en fond');exitSel()}else toast('Sélectionne des images d\'abord');break}
+  case 'bg':{const imgs=LB.visFiles.filter(f=>fmtOf(f)=='img'&&LB.sel.has(f.path));if(imgs.length){addPhotos(imgs.map(f=>mkRef('pic',f,fileSrc(f))));if(!LB.folders.pics.some(f=>f.path==LB.dir.path)){LB.folders.pics.push({path:LB.dir.path,name:exBase(LB.dir.path)});saveFolders()}toast(imgs.length+' image(s) en fond');exitSel()}else toast('Sélectionne des images d\'abord');break}
   case 'play':actPlay(R,0);break;
   case 'add':actAdd(R);exitSel();break;
   case 'next':actNext(R);exitSel();break;
@@ -1428,7 +1905,7 @@ $('#lbselbar').addEventListener('click',e=>{
 $('#lbtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LB.tab=b.dataset.tab;LB.sub=null;LB.dir=null;LB.selMode=false;LB.sel.clear();lbRender()});
 $('#lbback').onclick=lbBack;$('#lbx').onclick=lbClose;
 $('#lbsel').onclick=()=>{LB.selMode=!LB.selMode;if(!LB.selMode)LB.sel.clear();lbRender(true)};
-let qT=0;$('#lbq').oninput=e=>{clearTimeout(qT);qT=setTimeout(()=>{LB.q=e.target.value;lbRender()},150)};
+let qT=0;$('#lbq').oninput=e=>{const v=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{if(LB.tab=='browse')LB.bq=v;else LB.q=v;lbRender()},150)};
 
 /* --- index de la bibliothèque : restauré tout de suite, rafraîchi en arrière-plan --- */
 function syncPhotos(entries){

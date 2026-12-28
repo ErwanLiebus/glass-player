@@ -10,12 +10,25 @@ Glass Player lit vos fichiers audio, vidéo et photos directement depuis vos dos
 - File d'attente, playlists, recherche et sélection multiple
 - Bibliothèque Android **Parcourir / Titres / Playlists**
 - Diaporama photo en fond avec fondu et mouvement léger
-- Interface en verre dépoli, modes graphiques **Auto / Éco / Perfs / Beau**
+- Interface en verre dépoli, modes graphiques **Auto / Éco / Perfs / Beau** (voir l'avertissement ci-dessous)
+- Dans **Parcourir** : tri des fichiers **A → Z / Z → A / récents d'abord / anciens d'abord** et recherche par nom de fichier dans le dossier ouvert
 - Fondu enchaîné, vitesse de lecture, graves/aigus et minuterie d'arrêt
+- Paroles synchronisées embarquées : si le fichier musique contient des paroles synchronisées dans ses métadonnées (LRC, par exemple écrites avec Automatag), elles s'affichent automatiquement à la place du titre, dans la plaque de verre, et défilent en suivant la lecture — aucun bouton, et sans paroles synchronisées le titre reste affiché comme avant.
 - Notification média Android et contrôles sur l'écran de verrouillage
-- Luminosité automatique native à **1 %** après un délai réglable
+- Luminosité automatique native après un délai réglable, au pourcentage choisi (**1 %** par défaut, réglable de 1 à 100 %, par exemple 20 % ou 30 %)
 - Écran de veille diaporama après un second délai réglable : textes et interface masqués, écran maintenu allumé, réveil au toucher
 - Aucune permission Internet dans l'APK Android
+
+## ⚠️ Avertissement : mode graphique « Beau »
+
+> **⚠️ Mode graphique « Beau » : téléphones très puissants uniquement.**
+> Le preset **Beau** (Réglages → Système → Mode graphique) pousse les effets de verre, reflets et animations au maximum. Ne l'activez que sur un téléphone **haut de gamme très puissant**. Sur un téléphone milieu de gamme, il provoque de forts ralentissements et des bugs d'affichage : par exemple, sur un **Redmi Note 15 Pro 5G**, le mode Beau rame beaucoup et n'est pas utilisable au quotidien. Sur ce type d'appareil, laissez le mode sur **Auto** (recommandé), **Éco** ou **Perfs**.
+
+## Quelle version choisir ?
+
+La **v1.0.0 fonctionne parfaitement** : c'est l'interface **verre classique**, complète, avec la file d'attente et tous les boutons affichés en permanence, et l'effet de verre bien présent partout. Elle reçoit quand même les mises à jour de personnalisation : tri et recherche dans Parcourir, boutons espacés dans l'explorateur et pourcentage de luminosité automatique réglable. Seule la nouvelle interface épurée n'y est pas. Si vous préférez cette interface d'origine, téléchargez la **v1.0.0**.
+
+La **v1.0.1** reprend la même base, avec une interface **beaucoup mieux travaillée et plus épurée** sur téléphone : image de fond dégagée, titre seul sur l'image, file d'attente en panneau à la demande et boutons espacés dans l'explorateur. Elle garde une plaque de verre réglable derrière le titre, les barres en verre et tous les réglages Verre (flou, saturation, opacité, brillance, teinte d'accent, réfraction). Elle ajoute aussi le tri et la recherche dans Parcourir et le pourcentage de luminosité automatique réglable. Les fonds animés par défaut (orbes, bulles, aurore, quand aucune photo n'est affichée) sont toujours en qualité maximale 2K, quel que soit le preset graphique choisi. Paroles synchronisées embarquées : si le fichier musique contient des paroles synchronisées dans ses métadonnées (LRC, par exemple écrites avec Automatag), elles s'affichent automatiquement à la place du titre, dans la plaque de verre, et défilent en suivant la lecture — aucun bouton, et sans paroles synchronisées le titre reste affiché comme avant. Si vous préférez l'interface épurée, téléchargez la **v1.0.1**.
 
 ## Installer l'APK Android depuis GitHub
 
@@ -49,12 +62,13 @@ Sur certains téléphones Xiaomi/HyperOS, il peut falloir régler l'économiseur
 
 Dans **Réglages → Système** :
 
-1. Activez **Luminosité automatique à 1 %**.
-2. Réglez **Délai avant baisse à 1 %**, par exemple 10 secondes.
-3. Activez ou non **Écran de veille diaporama ensuite**.
-4. Réglez **Délai après la baisse avant écran de veille**, par exemple 30 secondes.
+1. Activez **Luminosité automatique après un délai**.
+2. Réglez **Délai avant baisse de luminosité**, par exemple 60 secondes.
+3. Réglez **Luminosité après le délai (diaporama inclus)**, par exemple 1 %, 20 % ou 30 %.
+4. Activez ou non **Écran de veille diaporama ensuite**.
+5. Réglez **Délai après la baisse avant écran de veille**, par exemple 30 secondes.
 
-Après le premier délai, Android baisse la luminosité de la fenêtre Glass Player à 1 %, sans modifier la luminosité globale du téléphone. Après le second délai, tous les textes, boutons et panneaux disparaissent : il ne reste que le diaporama. L'écran est maintenu allumé et les barres système Android sont masquées. Un toucher réveille l'interface sans actionner de bouton.
+Après le premier délai, Android baisse la luminosité de la fenêtre Glass Player au pourcentage choisi, sans modifier la luminosité globale du téléphone. Après le second délai, tous les textes, boutons et panneaux disparaissent : il ne reste que le diaporama, qui conserve le même pourcentage de luminosité. L'écran est maintenu allumé et les barres système Android sont masquées. Un toucher réveille l'interface sans actionner de bouton.
 
 ## Développement
 

@@ -1,8 +1,8 @@
 {
   "name": "Glass Player",
   "applicationId": "com.glassplayer.app",
-  "versionName": "1.0.0",
-  "versionCode": 10000,
+  "versionName": "1.0.1",
+  "versionCode": 10001,
   "minSdk": 24,
   "abi": "universal",
   "offline": true,

@@ -106,7 +106,8 @@ Tester au minimum :
 - notification et écran de verrouillage ;
 - sélection multiple ;
 - playlists ;
-- luminosité automatique à 1 % ;
+- luminosité automatique au pourcentage choisi (tester 1 % et 30 %) ;
+- tri et recherche dans Parcourir (A → Z, Z → A, récents, anciens) ;
 - écran de veille diaporama et réveil au toucher ;
 - rotation portrait/paysage ;
 - redémarrage de l'application ;

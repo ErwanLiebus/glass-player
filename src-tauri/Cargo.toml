@@ -1,6 +1,6 @@
 [package]
 name = "glass-player"
-version = "1.0.0"
+version = "1.0.1"
 description = "Lecteur multimédia local au style Liquid Glass"
 edition = "2021"
 
