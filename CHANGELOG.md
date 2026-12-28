@@ -9,7 +9,9 @@
 - Fonds animés par défaut (orbes, bulles, aurore, sans photo) : toujours rendus en qualité maximale 2K (résolution native de l'écran, côté long plafonné à 2560 px, détails et fluidité au niveau maximal), quel que soit le preset graphique choisi ; le preset ne contrôle plus que le verre, les reflets, la réfraction et les animations d'interface.
 - Paroles synchronisées embarquées : si le fichier musique contient des paroles synchronisées dans ses métadonnées (LRC, par exemple écrites avec Automatag), elles s'affichent automatiquement à la place du titre, dans la plaque de verre, et défilent en suivant la lecture — aucun bouton, et sans paroles synchronisées le titre reste affiché comme avant. Formats lus : MP3 (ID3 USLT/SYLT), FLAC et OGG/Opus (LYRICS/SYNCEDLYRICS), M4A/MP4 (©lyr), WAV (chunk ID3).
 - Documentation : avertissement explicite sur le mode graphique « Beau », réservé aux téléphones très puissants (exemple : inutilisable sur Redmi Note 15 Pro 5G).
+- Tri Récents/Anciens : date d'ajout calculée comme la plus ancienne des dates de création et de modification du fichier, pour rester juste sous Windows quand un dossier copié en masse donne la même date de création à tous les fichiers.
 - Windows (Tauri) : la version PC 1.0.1 embarque la même interface et les mêmes nouveautés que le mobile (interface épurée, plaque de verre et réglages Verre, fonds animés 2K, paroles synchronisées). Publication en installateur NSIS x64 et exe portable joints à la même Release GitHub, avec `checksums-windows.txt` ; build reproductible avec `build-windows.bat` (très verbeux, journal dans Documents).
+- Windows : le voile d'assombrissement de la luminosité automatique reste appliqué pendant l'écran de veille diaporama, au pourcentage réglé, au lieu de revenir à pleine luminosité.
 
 ## 1.0.0 — première version publique envisagée
 

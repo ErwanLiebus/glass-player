@@ -227,10 +227,12 @@ body .glass#set::after,body .glass#lb::after,body .glass#sheetbox::after,body .g
 #set #tabs button.on,#set .seg button.on{background:rgba(255,255,255,.26)}
 #lbsearch input,#askv{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#f4f6fb}
 body.bg-hidden .bg.kb,body.bg-hidden .glass::before{animation-play-state:paused}
-/* Écran de veille : interface, textes, panneaux et voiles disparaissent, seul le fond reste. */
+/* Écran de veille : interface, textes et panneaux disparaissent, seul le fond reste.
+   #veil n'est PAS masqué : sur Windows/web c'est lui qui porte la baisse de luminosité
+   (idleBright) pendant le diaporama ; sur Android la luminosité native fait le travail. */
 #app,#set,#lb,#sheet,#ask,#toast,#veil,#shade{transition:opacity .8s ease,visibility .8s}
 body.screensaver{cursor:none}
-body.screensaver #app,body.screensaver #set,body.screensaver #lb,body.screensaver #sheet,body.screensaver #ask,body.screensaver #toast,body.screensaver #veil,body.screensaver #shade{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body.screensaver #app,body.screensaver #set,body.screensaver #lb,body.screensaver #sheet,body.screensaver #ask,body.screensaver #toast,body.screensaver #shade{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 body.screensaver .bg{inset:0}
 body.screensaver.has-photos #fx{opacity:0}
 @media(prefers-reduced-motion:reduce){.bg.kb{animation:none}}
@@ -1360,7 +1362,7 @@ function sortQueue(mode){
  const q=st.q;if(q.length<2)return;
  const cur=q[st.idx],shown=q[st.shown],inc=st.fading&&q[st.fading.i],ff=imp.first>=0?q[imp.first]:null;
  if(mode=='rand'){const a=q.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}st.q=a}   /* Fisher-Yates */
- else if(mode=='new'||mode=='old'){const dt=f=>f._ct||f.lastModified||0;st.q=q.slice().sort((a,b)=>mode=='new'?dt(b)-dt(a):dt(a)-dt(b))}   /* date d'ajout (creation) sinon modification */
+ else if(mode=='new'||mode=='old'){const dt=f=>{const c=f._ct||0,m=f.lastModified||0;return c&&m?Math.min(c,m):c||m};st.q=q.slice().sort((a,b)=>(mode=='new'?dt(b)-dt(a):dt(a)-dt(b))||coll.compare(nm(a),nm(b)))}   /* date d'ajout : plus ancienne de creation/modification (un dossier copie en masse a la meme date de creation partout sous Windows) */
  else{const d=q.map(f=>[nm(f),f]);d.sort((x,y)=>coll.compare(x[0],y[0]));if(mode=='za')d.reverse();st.q=d.map(x=>x[1])}
  st.idx=cur?st.q.indexOf(cur):-1;st.shown=shown?st.q.indexOf(shown):-1;     /* la piste en cours reste suivie */
  if(inc)st.fading.i=st.q.indexOf(inc);
@@ -1657,7 +1659,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const LB={open:false,closing:false,tab:'browse',sub:null,dir:null,granted:true,roots:[],short:[],folders:{music:[],pics:[]},tracks:[],playlists:[],sel:new Set(),selMode:false,q:'',bq:'',bsort:(()=>{try{const v=localStorage.getItem('gp-bsort');return['az','za','new','old'].includes(v)?v:'az'}catch(e){return'az'}})(),recs:[],visFiles:[],gen:0};
 const normTxt=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const matchQ=(name,q)=>{const n=normTxt(name);return normTxt(q).split(/\s+/).filter(Boolean).every(w=>n.includes(w))};
-const fileDate=f=>f.ct||f.mod||0;   /* date d'ajout (création) sinon modification */
+const fileDate=f=>{const c=f.ct||0,m=f.mod||0;return c&&m?Math.min(c,m):c||m};   /* date d'ajout : plus ancienne de création/modification */
 function sortBrowseFiles(files){
  const a=(files||[]).slice(),byName=(x,y)=>coll.compare(x.name,y.name);
  if(LB.bsort=='za')a.sort((x,y)=>byName(y,x));
