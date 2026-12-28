@@ -1,0 +1,28 @@
+# Dépendances et builds
+/node_modules/
+/android/
+src-tauri/target/
+src-tauri/gen/
+/assets/
+*.apk
+*.aab
+*.exe
+*.msi
+/release-output/
+
+# Secrets : ne jamais publier
+*.jks
+*.keystore
+key.properties
+keystore.properties
+.env
+.env.*
+!.env.example
+local.properties
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

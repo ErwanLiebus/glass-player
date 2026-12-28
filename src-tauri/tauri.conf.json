@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Glass Player",
+  "version": "1.0.0",
+  "identifier": "com.glassplayer.app",
+  "build": {
+    "frontendDist": "../www",
+    "devUrl": "http://localhost:8080",
+    "beforeDevCommand": "npm run serve",
+    "beforeBuildCommand": "npm run icons"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Glass Player",
+        "width": 1280,
+        "height": 760,
+        "minWidth": 360,
+        "minHeight": 320,
+        "resizable": true,
+        "center": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' glass: blob: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' glass: blob: data:; media-src 'self' glass: blob: data:; connect-src 'self' glass: blob: data: ipc: http://ipc.localhost; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "Glass Player",
+    "category": "Music",
+    "shortDescription": "Lecteur multimédia local hors ligne",
+    "longDescription": "Glass Player lit vos fichiers audio, vidéo et photos localement, sans compte, publicité ni suivi."
+  }
+}

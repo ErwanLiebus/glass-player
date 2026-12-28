@@ -1,0 +1,15 @@
+{
+  "appId": "com.glassplayer.app",
+  "appName": "Glass Player",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": []
+  },
+  "android": {
+    "backgroundColor": "#0b0d14",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

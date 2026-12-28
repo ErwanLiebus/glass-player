@@ -1,0 +1,37 @@
+{
+  "name": "glass-player",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lecteur multimédia local hors ligne Liquid Glass : Android, Windows et PWA, sans publicité ni suivi",
+  "scripts": {
+    "icons": "node tools/make-icons.mjs",
+    "serve": "http-server www -a 127.0.0.1 -p 8080 -c-1",
+    "cap:add": "cap add android",
+    "cap:assets": "capacitor-assets generate --android",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "android:native": "node tools/android-native.mjs",
+    "check": "node tools/check.mjs",
+    "android:prepare:debug": "node tools/android-release.mjs --debug",
+    "android:prepare:release": "node tools/android-release.mjs --release"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0",
+    "@tauri-apps/cli": "^2.0.0",
+    "http-server": "^14.1.1",
+    "sharp": "^0.33.5"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "GPL-3.0-or-later"
+}

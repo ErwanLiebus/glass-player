@@ -1,0 +1,139 @@
+# Glass Player
+
+Lecteur multimédia local au style **Liquid Glass** pour Android, Windows et navigateur.
+
+Glass Player lit vos fichiers audio, vidéo et photos directement depuis vos dossiers. Il fonctionne **hors ligne**, sans compte, sans publicité et sans suivi. Les fichiers ne sont ni copiés dans l'application ni envoyés vers un serveur.
+
+## Fonctionnalités
+
+- Lecture audio et vidéo locale
+- File d'attente, playlists, recherche et sélection multiple
+- Bibliothèque Android **Parcourir / Titres / Playlists**
+- Diaporama photo en fond avec fondu et mouvement léger
+- Interface en verre dépoli, modes graphiques **Auto / Éco / Perfs / Beau**
+- Fondu enchaîné, vitesse de lecture, graves/aigus et minuterie d'arrêt
+- Notification média Android et contrôles sur l'écran de verrouillage
+- Luminosité automatique native à **1 %** après un délai réglable
+- Écran de veille diaporama après un second délai réglable : textes et interface masqués, écran maintenu allumé, réveil au toucher
+- Aucune permission Internet dans l'APK Android
+
+## Installer l'APK Android depuis GitHub
+
+1. Ouvrez la page **Releases** du dépôt.
+2. Téléchargez le fichier `Glass-Player-vX.Y.Z-universal.apk`.
+3. Ouvrez-le sur le téléphone.
+4. Si Android le demande, autorisez temporairement l'installation depuis le navigateur ou le gestionnaire de fichiers utilisé.
+5. Pour mettre à jour, installez le nouvel APK par-dessus l'ancien, sans désinstaller Glass Player.
+
+Chaque version publie aussi :
+
+- `checksums.txt` : checksum SHA-256 de l'APK ;
+- `metadata.json` : nom, version, versionCode, ABI, Android minimum et cible ;
+- `release-notes.md` : notes et informations techniques de la version.
+
+L'APK est universel. La version Android minimale exacte est indiquée dans les notes de chaque Release et dans `metadata.json`.
+
+## Permissions Android
+
+Glass Player peut demander :
+
+- **Notifications** : contrôles de lecture dans le volet et sur l'écran de verrouillage.
+- **Accès aux fichiers** : uniquement pour parcourir les dossiers choisis dans l'explorateur intégré.
+- **Service de lecture / wake lock** : continuer la musique écran éteint ou application en arrière-plan.
+
+Il ne demande pas la permission Internet. Voir [PRIVACY.md](PRIVACY.md).
+
+Sur certains téléphones Xiaomi/HyperOS, il peut falloir régler l'économiseur de batterie de Glass Player sur **Aucune restriction** et autoriser le démarrage automatique pour éviter les coupures en arrière-plan.
+
+## Luminosité automatique et écran de veille
+
+Dans **Réglages → Système** :
+
+1. Activez **Luminosité automatique à 1 %**.
+2. Réglez **Délai avant baisse à 1 %**, par exemple 10 secondes.
+3. Activez ou non **Écran de veille diaporama ensuite**.
+4. Réglez **Délai après la baisse avant écran de veille**, par exemple 30 secondes.
+
+Après le premier délai, Android baisse la luminosité de la fenêtre Glass Player à 1 %, sans modifier la luminosité globale du téléphone. Après le second délai, tous les textes, boutons et panneaux disparaissent : il ne reste que le diaporama. L'écran est maintenu allumé et les barres système Android sont masquées. Un toucher réveille l'interface sans actionner de bouton.
+
+## Développement
+
+Prérequis :
+
+- Node.js 22 ou plus
+- Android Studio et SDK Android pour l'APK
+- Rust + outils de génération Visual Studio C++ pour Windows/Tauri
+
+```powershell
+npm ci
+npm run icons
+npm run check
+```
+
+### PWA locale
+
+```powershell
+npm run serve
+```
+
+Puis ouvrir `http://127.0.0.1:8080`.
+
+### APK debug
+
+Depuis le dossier contenant `glass-player.zip` et `build-apk.bat` :
+
+```powershell
+.\build-apk.bat debug
+```
+
+Le script reconstruit le projet, génère les icônes, installe le code natif, compile, vérifie la signature et produit les métadonnées et le SHA-256.
+
+### APK release signé pour GitHub
+
+Créer la clé une seule fois, hors du dépôt :
+
+```powershell
+.\tools\create-release-key.bat
+```
+
+Puis compiler :
+
+```powershell
+.\build-apk.bat release
+```
+
+Le résultat est placé dans `release-output\vX.Y.Z\` à côté de `build-apk.bat`, avec l'APK, `checksums.txt`, `metadata.json` et `release-notes.md`.
+
+Ne jamais committer ni publier `release.jks`, `key.properties` ou les mots de passe. Sans la même clé, les mises à jour ne pourront pas s'installer par-dessus les versions déjà publiées.
+
+Le mode d'emploi complet est dans [docs/PUBLICATION-GITHUB.md](docs/PUBLICATION-GITHUB.md).
+
+### Windows
+
+```powershell
+npm run icons
+npm run tauri:dev
+npm run tauri:build
+```
+
+## Structure
+
+```text
+glass-player/
+├─ www/                  Interface unique PWA / Android / Windows
+├─ native/android/       Code Java Android : fichiers, média, luminosité, écran de veille
+├─ src-tauri/            Application Windows Tauri
+├─ tools/                Icônes, contrôles, signature et métadonnées
+├─ docs/                 Publication GitHub
+├─ release.json          Nom, applicationId, version, versionCode, Android minimum
+├─ build-apk.bat         Reconstruction complète debug/release
+└─ package.json
+```
+
+## Versions
+
+La source unique des numéros est `release.json`. Avant chaque publication, augmenter `versionName` et `versionCode`, puis synchroniser `package.json`, `src-tauri/tauri.conf.json` et `src-tauri/Cargo.toml`. `npm run check` signale les incohérences principales.
+
+## Licence
+
+Glass Player est distribué sous licence **GNU General Public License v3.0 ou ultérieure** (`GPL-3.0-or-later`). Le texte complet est dans le fichier `LICENSE`.
